@@ -9,7 +9,7 @@ import { env, exigerVariables } from "./env.mjs";
 import { traiterMessage, detecterEntree } from "./agent.mjs";
 import {
   signatureValide, envoyerSortants, envoyerTexte, envoyerMenu, mbaActif,
-  BOUTON_SAV, envoyerFormulaireSav, formulaireSavDisponible,
+  BOUTON_SAV, envoyerFormulaireSav, formulaireSavDisponible, BOUTON_REPRENDRE, envoyerAvecReprise,
 } from "./mba.mjs";
 import { traiterReponseSav } from "./sav.mjs";
 import { traiterReponseRdv, finaliserRappel } from "./rdv.mjs";
@@ -126,9 +126,17 @@ async function tour(contactId, message) {
       (sortants.length ? ` +${sortants.length} sortant(s)` : "")
   );
 
-  const messages = [...(reponse ? [{ type: "texte", texte: reponse }] : []), ...sortants.filter((m) => m.type !== "rappel")];
+  // Un rappel demandé : l'épingle d'abord, puis le message final avec le bouton « Reprendre
+  // l'échange », EN DERNIER, puisque c'est lui qui appelle la suite.
+  if (sortants.some((m) => m.type === "rappel")) {
+    const avant = sortants.filter((m) => m.type !== "rappel");
+    if (avant.length) journalEnvoi(contactId, await envoyerSortants(contactId, avant));
+    if (reponse) journalEnvoi(contactId, [await envoyerAvecReprise(contactId, reponse)]);
+    await finaliserRappel(contactId);
+    return;
+  }
+  const messages = [...(reponse ? [{ type: "texte", texte: reponse }] : []), ...sortants];
   if (messages.length) journalEnvoi(contactId, await envoyerSortants(contactId, messages));
-  if (sortants.some((m) => m.type === "rappel")) await finaliserRappel(contactId);
 }
 
 const serveur = http.createServer(async (req, res) => {
@@ -177,6 +185,15 @@ const serveur = http.createServer(async (req, res) => {
       if (!traite) {
         await envoyerTexte(contactId, "Merci, c'est bien reçu.");
       }
+    });
+  }
+  // « Reprendre l'échange », sous le dernier message d'un parcours : le bot se remet à l'écoute,
+  // sans le modèle et sans renvoyer le menu, même si la conversation a été oubliée entre-temps.
+  if (normaliser(message) === normaliser(BOUTON_REPRENDRE)) {
+    return enFile(contactId, async () => {
+      if (!sessionExistante(contactId)) session(contactId);
+      const r = await envoyerTexte(contactId, "Avec plaisir ! Que souhaitez-vous savoir ?");
+      console.log(`[reprise] ${contactId} -> ${r.ok ? "ok" : "ECHEC : " + r.erreur}`);
     });
   }
   // Le bouton « Service après-vente » du menu : le formulaire part directement.

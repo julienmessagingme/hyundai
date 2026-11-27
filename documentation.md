@@ -151,14 +151,17 @@ découverte au lieu de demander le code postal.
 - `enregistrer_qualification` (intéressé) ou un client qui veut avancer sans choisir : les
   deux boutons. Code postal reçu sans choix fait : épingle puis les deux boutons.
 - **Conseiller** : épingle, « Un conseiller de X vous rappelle », puis `finaliserRappel`
-  (`src/rdv.mjs`) écrit le récapitulatif dans `recap_rdv` et renvoie le menu.
+  (`src/rdv.mjs`) écrit le récapitulatif dans `recap_rdv`. Le message final porte le bouton
+  « Reprendre l'échange » (`BOUTON_REPRENDRE`), dont le clic remet le bot à l'écoute sans le modèle.
 - **Essai** : épingle et le Flow `flows/rdv.json`, ouvert avec `donneesFormulaireRdv` :
   concession, liste des véhicules conseillables avec celui du client pré-sélectionné
   (`init-value`), calendrier de J+1 à J+30, dimanches exclus (fuseau Europe/Paris). Les
   clés de ces données doivent rester celles du `data` de l'écran `RDV`. Le retour
   (`formulaire: "rdv"`) passe par `traiterReponseRdv` : Zod, confirmation composée par le
-  code, récapitulatif sur la fiche, menu. Sans `MBA_FLOW_RDV_ID`, un essai devient un
-  rappel.
+  code avec le bouton « Reprendre l'échange », récapitulatif sur la fiche. Le jeton du
+  formulaire (`rdv:<id de la concession>`) revient avec la réponse : la concession est
+  retrouvée même si la session a été perdue (redémarrage du bot). Sans `MBA_FLOW_RDV_ID`, un
+  essai devient un rappel.
 - Hors zone (aucune concession à moins de 150 km) : rappel par « un conseiller Hyundai »,
   sans concession nommée ni épingle.
 

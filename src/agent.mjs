@@ -424,7 +424,9 @@ function conclure(s) {
   if (s.intention === "essai" && c && env.MBA_FLOW_RDV_ID) {
     s.etape = ETAPES.RDV;
     return {
-      sortants: [{ type: "formulaire_rdv", donnees: donneesFormulaireRdv(s) }],
+      // Le jeton revient avec la reponse : il porte la concession, qu'un redemarrage du bot aurait
+      // effacee de la session entre l'ouverture du formulaire et son envoi (vu le 2026-11-27).
+      sortants: [{ type: "formulaire_rdv", donnees: donneesFormulaireRdv(s), jeton: `rdv:${c.id}` }],
       texte: `La concession la plus proche est ${c.nom}, à ${c.distance_km} km. Choisissez le jour et l'heure de votre essai dans le formulaire ci-dessous.`,
     };
   }
@@ -596,7 +598,7 @@ vendeur la lira comme un fait. Arrete-toi a ce qui a ete dit dans l'echange.`,
     `Type de demande : ${LIBELLE_ENTREE[s.type_entree] || "non précisé"}`,
     `Horizon du projet : ${LIBELLE_PROJET[s.horizon_projet] || "à préciser"}`,
     c
-      ? `Concession : ${c.nom}, ${c.adresse}, ${c.code_postal} ${c.commune} (à ${c.distance_km} km du client)`
+      ? `Concession : ${c.nom}, ${c.adresse}, ${c.code_postal} ${c.commune}${c.distance_km != null ? ` (à ${c.distance_km} km du client)` : ""}`
       : "Concession : non déterminée",
     "",
     "SON BESOIN, TEL QU'IL L'A EXPRIMÉ",

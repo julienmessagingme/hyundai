@@ -4,9 +4,10 @@
 
 ## Le parcours du client
 
-Au premier message, le bot présente un menu à trois boutons : véhicule neuf, LOA ou
-service après-vente. Le client touche celui qui correspond à ce qu'il cherche, et le bot mène
-l'entretien à partir de là.
+Au premier message, le bot présente un menu avec la photo d'un Tucson et trois boutons :
+véhicule neuf, LOA ou service après-vente. Le client touche celui qui correspond à ce qu'il
+cherche, ou pose directement sa question : une simple salutation n'obtient que le menu, une
+vraie question reçoit en plus sa réponse.
 
 1. **Cadrage.** Le bot annonce qu'il est là pour comprendre le besoin avant de
    proposer, et demande l'accord du client.
@@ -33,7 +34,8 @@ l'entretien à partir de là.
    dimanches. Il choisit le jour, l'heure, et donne son prénom et son nom. Le bot confirme
    en reprenant le véhicule, le jour, l'heure et la concession.
 10. **Sortie.** Dans les deux cas, le récapitulatif de l'échange, prêt pour le vendeur,
-   s'écrit sur la fiche du contact, puis le menu revient. Les créneaux sont des souhaits :
+   s'écrit sur la fiche du contact. Le dernier message porte un bouton « Reprendre
+   l'échange » pour continuer la conversation, sans repasser par le menu. Les créneaux sont des souhaits :
    la concession rappelle pour confirmer.
 
 Le parcours ne redémarre que sur un vrai clic de bouton. Une question qui contient le
