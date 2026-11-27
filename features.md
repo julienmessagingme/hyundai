@@ -46,9 +46,10 @@ mot « LOA » au milieu d'une phrase ne remet pas la conversation à zéro.
 Un client qui parle d'un véhicule qu'il a déjà (panne, voyant, garantie, entretien,
 rappel, sinistre), ou qui touche « Service après-vente » dans le menu, reçoit un court
 formulaire WhatsApp : objet de la demande, nom, modèle, immatriculation, kilométrage,
-description, code postal et moment de rappel. À l'envoi, le bot le remercie en nommant la
-concession la plus proche, lui envoie son adresse, et la demande s'écrit sur sa fiche pour
-le service après-vente. Le bot ne tente aucun diagnostic.
+description, code postal et moment de rappel. À l'envoi, le bot lui envoie l'adresse de la
+concession la plus proche, puis le remercie en la nommant, avec un bouton « Reprendre
+l'échange » pour continuer la conversation. La demande s'écrit sur sa fiche pour le service
+après-vente. Le bot ne tente aucun diagnostic.
 
 ## Ce que le bot sait faire pendant l'échange
 

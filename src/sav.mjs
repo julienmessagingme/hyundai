@@ -6,7 +6,7 @@
 import { z } from "zod";
 import { env } from "./env.mjs";
 import { concessionsProches } from "./concessions.mjs";
-import { envoyerTexte, envoyerLieu, ecrireFiche } from "./mba.mjs";
+import { envoyerAvecReprise, envoyerLieu, ecrireFiche } from "./mba.mjs";
 
 const CHAMP_RECAP_SAV = env.MBA_CHAMP_RECAP_SAV || "recap_sav";
 
@@ -66,12 +66,15 @@ export async function traiterReponseSav(contactId, brute) {
   const concession = proches && !proches.trop_loin ? proches.resultats[0] : null;
 
   const quand = CRENEAUX[r.creneau] || "très vite";
+  // Le formulaire ne demande que le nom de famille : « Merci Dumas » sonnait sec, on remercie sans.
   const merci = concession
-    ? `Merci ${r.nom}, votre demande est bien enregistrée. Le service après-vente de ${concession.nom} vous recontacte ${quand}.`
-    : `Merci ${r.nom}, votre demande est bien enregistrée. Le service après-vente Hyundai vous recontacte ${quand}.`;
+    ? `Merci, votre demande est bien enregistrée. Le service après-vente de ${concession.nom} vous recontacte ${quand}.`
+    : `Merci, votre demande est bien enregistrée. Le service après-vente Hyundai vous recontacte ${quand}.`;
 
-  const envoi = await envoyerTexte(contactId, merci);
+  // L'épingle d'abord, puis le remerciement avec « Reprendre l'échange », EN DERNIER : c'est lui
+  // qui appelle la suite, sinon le client ne sait pas qu'il peut continuer.
   const lieu = concession ? await envoyerLieu(contactId, concession) : { ok: true };
+  const envoi = await envoyerAvecReprise(contactId, merci);
   const fiche = await ecrireFiche(contactId, { [CHAMP_RECAP_SAV]: recapitulatifSav(r, concession) });
   console.log(
     `[sav] ${contactId} motif=${r.motif} concession="${concession?.nom || "-"}" -> ` +
