@@ -4,7 +4,9 @@ Bot conversationnel WhatsApp pour Hyundai France : il conseille un véhicule à 
 du besoin réel du client, puis qualifie le lead et l'oriente vers la concession la
 plus proche pour un test drive.
 
-Workspace messagingme.app **148907** (bot sandbox), flow `f265919`.
+Branché sur **messagingme-mba**, espace **MM Hyundai** (numéro +44 1259 797376), en mode
+« Mon application répond ». L'ancien branchement (messagingme.app, workspace 148907, flow
+`f265919`) n'est plus servi par ce code depuis le 2026-11-27.
 
 ## Commandes
 
@@ -24,16 +26,11 @@ npm start                   # serveur webhook (port 8150)
 
 ## Règles propres au projet
 
-- **Les nodes et user fields sont pilotés par `.env`**, jamais en dur dans le code.
-  Les identifiants viennent du workspace 148907 et changeront pour un autre client.
-- **Toujours laisser le délai de propagation** entre `set-user-fields` et `send-node` :
-  messagingme.app traite les deux en asynchrone, sans le délai le node part avec les
-  champs de la conversation précédente.
-- **`send-node` répond `ok` même pour un node qui n'existe pas.** Vérifié avec un identifiant
-  bidon : réponse identique. Aucun log d'envoi ne prouve donc une livraison, et un node non publié
-  échoue en silence. La seule preuve est le téléphone du destinataire. Pour diagnostiquer, relire les
-  user fields du contact via `GET /subscriber/get-info` : s'ils sont remplis, le problème est dans
-  l'éditeur, pas ici.
+- **Les identifiants de l'espace sont pilotés par `.env`** (clé d'API, secret de
+  signature, clé du champ du récapitulatif), jamais en dur dans le code.
+- **Une réponse acceptée par l'API ne prouve pas une livraison.** La preuve est le
+  téléphone du destinataire, ou le statut du message (`get_message_status` côté
+  messagingme-mba).
 - **Le bot n'énonce jamais une donnée vérifiable qu'il n'a pas** (finitions, mensualité de location).
   Il renvoie vers la concession. Un chiffre inventé se vérifie en une minute côté client.
 - **Ne jamais proposer une concession au delà de 150 km.** Le réseau ne couvre que la

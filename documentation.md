@@ -3,14 +3,15 @@
 ## Architecture
 
 ```
-WhatsApp  <->  messagingme.app (flow f265919)  <->  ce serveur (VPS)  <->  Vercel AI Gateway
-                                                          |
-                                                    data/*.json
+WhatsApp  <->  messagingme-mba (espace MM Hyundai)  <->  ce serveur (VPS)  <->  Vercel AI Gateway
+                                                              |
+                                                        data/*.json
 ```
 
-Le flow appelle notre webhook à chaque message du client. Le serveur acquitte en 200
-immédiatement puis traite en tâche de fond : appel LLM avec tool calling, puis
-remplissage des user fields et déclenchement des nodes via l'API workspace.
+L'espace est en mode « Mon application répond » : pour chaque message que personne ne
+tient, messagingme-mba envoie l'événement signé `conversation.needs_reply` à notre
+webhook. Le serveur acquitte en 200 immédiatement puis traite en tâche de fond : appel
+LLM avec tool calling, puis envoi de chaque message par l'API publique.
 
 ## Stack
 
@@ -26,48 +27,36 @@ remplissage des user fields et déclenchement des nodes via l'API workspace.
 tour. C'est plus fiable qu'une recherche vectorielle sur 17 items et cela supprime une
 infrastructure entière. Les leads partent en JSONL append-only.
 
-## API messagingme.app
+## API messagingme-mba
 
-Base `https://ai.messagingme.app/api`, auth `Authorization: Bearer <token>`.
-Limite mesurée : **1000 requêtes/heure par token**, exposée dans les en-têtes
-`x-ratelimit-remaining` / `x-ratelimit-limit` de chaque réponse.
+Base `https://api.messagingme.app`, auth `Authorization: Bearer <MBA_API_KEY>` (clé de
+l'espace, droits `sends:create` et `contacts:write`). Documentation de référence : le
+dépôt `messagingme-mba` (`src/api/message-meta.ts` pour les bornes de Meta).
 
 | Besoin | Méthode et chemin | Corps |
 |---|---|---|
-| Remplir des user fields | `PUT /subscriber/set-user-fields` | `{user_ns, data:[{var_ns, value}]}` |
-| Déclencher un node | `POST /subscriber/send-node` | `{user_ns, node_ns}` |
+| Envoyer un message | `POST /v1/messages` | `{contactId, type, <type>: {...}}`, l'objet message de Meta |
+| Écrire le récapitulatif d'un RDV | `PATCH /v1/contacts/{contactId}` | `{fields: {recap_rdv: "..."}}` |
 
-Pousser un véhicule coûte **2 requêtes** (un set batché puis un send-node), soit une
-dizaine de requêtes pour une conversation complète.
+Le contact est désigné par l'identifiant de sa fiche (`data.contact.id` de l'événement),
+qui sert aussi de clé de session. En mode application, ces réponses ne comptent pas dans
+le quota quotidien d'envois de l'API, seul le plafond par minute s'applique.
 
-### Nodes du flow f265919
+### Ce que le bot envoie (`src/mba.mjs`)
 
-| Node | Rôle |
+| Sortant | Message WhatsApp |
 |---|---|
-| `f265919n451985427` | carte véhicule 1 (photo + texte + bouton URL) |
-| `f265919n451985515` | carte véhicule 2 |
-| `f265919n451985589` | épingle GPS, puis description concession et quick replies |
-| `f265919n451985241` | menu principal |
+| texte du modèle | `text` |
+| carte véhicule | `interactive` `cta_url` : photo en en-tête, nom et argumentaire, bouton « Voir le modèle » |
+| photo | `image` |
+| concession | `location` (épingle), puis `interactive` `button` : description, « Programmer un essai » / « Être rappelé » |
+| menu | `interactive` `button` : « Véhicule neuf », « Véhicule LOA », « Occasion » |
 
-### User fields (var_ns)
+Le titre d'un bouton touché revient comme texte du message suivant : c'est ce que lit
+`detecterEntree` pour redémarrer un parcours.
 
-| var_ns | Nom dans l'éditeur | Contenu |
-|---|---|---|
-| `f265919v16668429` / `...431` | `hyundai1` / `hyundai2` | URL photo véhicule 1 / 2 |
-| `f265919v16668437` / `...439` | `lienHyundai1` / `lienHyundai2` | URL page véhicule 1 / 2 |
-| `f265919v16669059` / `...061` | `nom vehicule 1` / `nom véhicule 2` | nom commercial |
-| `f265919v16669063` / `...065` | `argu vehicule 1` / `argu vehicule 2` | argumentaire court |
-| `f265919v16668433` / `...435` | `latitudeHyundai` / `longitudeHyundai` | GPS concession |
-| `f265919v16669231` | `concessionnaire` | description de la concession |
-
-### Ordonnancement des envois
-
-`set-user-fields` et `send-node` sont traités en **asynchrone** côté messagingme.app.
-Sans délai entre les deux, le node se déclenche avant que les champs soient propagés
-et part avec les valeurs précédentes. Réglages dans `.env` :
-
-- `MM_FIELD_PROPAGATION_MS` (1500) : entre le remplissage des champs et le send-node
-- `MM_MSG_GAP_MS` (700) : entre deux nodes successifs, pour que WhatsApp respecte l'ordre
+Les envois sont espacés (`MBA_MSG_GAP_MS`, et `MBA_DELAI_APRES_TEXTE_MS` après un texte)
+pour que WhatsApp respecte l'ordre : une image met plus de temps à s'afficher qu'un texte.
 
 ## Données
 
@@ -120,48 +109,42 @@ cd /home/ubuntu/hyundai && git pull && npm install && pm2 restart hyundai --upda
 
 ## Variables d'environnement
 
-Voir `.env.example`. Les secrets (clé gateway, token workspace, secret webhook) vivent
-uniquement dans le `.env` du VPS, jamais dans le dépôt.
+Voir `.env.example`. Les secrets (clé gateway, clé d'API de l'espace, secret de signature
+du webhook) vivent uniquement dans le `.env` du VPS, jamais dans le dépôt.
 
 ## Contrat du webhook
 
-Le flow appelle le bot, le bot repond le texte a afficher.
-
 ```
 POST https://hyundai.messagingme.app/webhook
-x-webhook-secret: <WEBHOOK_SECRET>
-Content-Type: application/json
-
-{ "user_ns": "<identifiant du contact>", "message": "<ce que le client vient d'ecrire>" }
+webhook-id / webhook-timestamp / webhook-signature   (Standard Webhooks)
 ```
 
-Reponse :
+- **Signature vérifiée avant toute lecture du corps** (`signatureValide`) : HMAC-SHA256
+  de `id.horodatage.corps` avec le secret `whsec_` de l'adresse, horodatage à plus ou
+  moins 5 minutes. Faux : `401`.
+- Seul `conversation.needs_reply` est traité ; tout autre type (dont `test`) est acquitté
+  et ignoré.
+- **Dédoublonnage** sur l'identifiant d'événement, en mémoire pendant 25 h :
+  messagingme-mba réessaie pendant 24 h tant qu'il n'a pas reçu de 2xx en 10 s.
+- **Un tour à la fois par contact** : deux messages rapprochés sont traités l'un après
+  l'autre.
+- Premier message d'un contact sans session (ou après 6 h de silence) qui n'est pas un
+  bouton du menu : le bot envoie le menu, sans appel au modèle.
+- Message sans texte (image, sticker) : le bot demande de l'écrire. Un vocal arrive
+  transcrit.
 
-```json
-{ "reponse": "le texte que le flow doit afficher" }
-```
+### Prise de rendez-vous
 
-`user_ns` est aussi accepte sous les noms `external_id` et `subscriber_id`, et
-`message` sous les noms `text` et `last_input` : le node HTTP Request fonctionne avec
-l'une ou l'autre convention sans adaptation.
+Dans le fil : `ouvrir_prise_de_rdv` fait demander le nom et le jour, `confirmer_rdv` les
+enregistre. Le serveur envoie alors une confirmation composée par le code, écrit le
+récapitulatif (format mail) dans le champ `recap_rdv` de la fiche du contact, puis
+renvoie le menu, en dernier.
 
-Codes de retour : `401` secret absent ou faux, `400` corps invalide ou champ manquant,
-`422` erreur interne (et non 5xx : Cloudflare remplace le corps de toute reponse 5xx
-par sa propre page d'erreur, le flow ne verrait jamais le message).
+### Réglage de l'espace
 
-### Messages d'entree
-
-Un message contenant "vehicule neuf", "LOA" ou "occasion" **redemarre** un parcours
-propre : c'est le clic sur un bouton du menu. Tout autre message poursuit la
-conversation en cours.
-
-### Ce qui part par la reponse et ce qui part par l'API
-
-Le texte revient dans la reponse HTTP : le flow n'a qu'a l'afficher, et cela ne
-consomme aucun appel API. Les cartes vehicule, l'epingle GPS et le retour au menu ne
-peuvent pas passer par la : ils sont pousses juste apres via l'API workspace, apres
-`MM_POST_REPLY_DELAY_MS`, le temps que le flow ait affiche le texte. Sans ce delai la
-carte arrive avant le texte qui l'annonce.
+Adresse de webhooks sortants `hyundai.messagingme.app/webhook`, désignée dans « Qui
+répond au client » en mode application (`set_default_responder`). Sans réponse du bot,
+messagingme-mba n'a aucun repli : le client n'a rien.
 
 ## Deploiement effectue
 

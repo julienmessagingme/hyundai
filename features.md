@@ -4,8 +4,9 @@
 
 ## Le parcours du client
 
-Le client entre par un bouton du flow WhatsApp qui indique ce qu'il cherche
-(véhicule neuf ou LOA). À partir de là, le bot mène l'entretien.
+Au premier message, le bot présente un menu à trois boutons : véhicule neuf, LOA ou
+occasion. Le client touche celui qui correspond à ce qu'il cherche, et le bot mène
+l'entretien à partir de là.
 
 1. **Cadrage.** Le bot annonce qu'il est là pour comprendre le besoin avant de
    proposer, et demande l'accord du client.
@@ -25,7 +26,11 @@ Le client entre par un bouton du flow WhatsApp qui indique ce qu'il cherche
 7. **Orientation.** Le bot demande le code postal, trouve la concession la plus
    proche, envoie l'épingle GPS puis la description de la concession avec deux choix :
    programmer un test drive, ou être rappelé.
-8. **Sortie.** Si le client demande à être rappelé, le bot le remercie en nommant la
+8. **Rendez-vous.** S'il veut un essai, le bot lui demande à quel nom l'enregistrer et
+   quel jour l'arrange, confirme la demande en nommant la concession, puis revient au
+   menu. Le récapitulatif de l'échange, prêt à transmettre au vendeur, s'écrit sur la
+   fiche du contact.
+9. **Sortie.** Si le client demande à être rappelé, le bot le remercie en nommant la
    concession qui rappellera, puis le ramène au menu principal.
 
 Le parcours ne redémarre que sur un vrai clic de bouton. Une question qui contient le
@@ -70,8 +75,8 @@ la concession.
 
 - **Véhicules d'occasion.** Le catalogue hyundai.fr est du neuf. Le parcours occasion
   n'est pas déclenché en démonstration.
-- **Prise de rendez-vous réelle.** Le bouton test drive est présent pour la
-  démonstration, il ne réserve rien.
+- **Prise de rendez-vous réelle.** La demande d'essai est enregistrée et résumée, mais
+  rien ne réserve un créneau dans l'agenda d'une concession.
 - **Finitions.** Tous les modèles n'en publient pas sur leur page. Pour les autres, le
   bot renvoie vers la concession au lieu de deviner.
 - **Couverture géographique.** Le réseau ne couvre que la métropole. Au delà de 150 km,
