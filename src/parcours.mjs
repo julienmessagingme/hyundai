@@ -14,6 +14,7 @@ export const ETAPES = {
   ESSAI: "essai", // on propose de decouvrir le vehicule / faire un test drive
   QUALIFICATION: "qualification", // horizon du projet : c'est ce qui fait la valeur du lead
   LOCALISATION: "localisation", // code postal puis concession la plus proche
+  RDV: "rdv", // prise de rendez-vous d'essai dans la conversation : nom et jour
   TERMINE: "termine", // rappel demande, le lead est complet
 };
 
@@ -34,8 +35,8 @@ function neuve(typeEntree) {
     photos_envoyees: new Set(),
     interesse_essai: null,
     horizon_projet: null,
-    vehicule_essai: null, // celui retenu pour l'essai, choisi a l'ouverture du formulaire
-    // Renseignes APRES coup, par le retour du formulaire de rendez-vous.
+    vehicule_essai: null, // celui retenu pour l'essai, choisi a l ouverture de la prise de rendez-vous
+    // Renseignes APRES coup, par confirmer_rdv.
     nom_client: null,
     rdv_date: null,
     rdv_creneau: null,
@@ -61,7 +62,7 @@ export function session(userNs, typeEntree) {
 
 /**
  * Session existante uniquement, sans en creer une neuve.
- * Sert aux traitements declenches APRES la conversation (retour de formulaire) :
+ * Sert aux traitements declenches APRES la conversation (rendez-vous confirme) :
  * creer une session vide y produirait un recapitulatif sans aucun contenu.
  */
 export function sessionExistante(userNs) {
@@ -70,7 +71,7 @@ export function sessionExistante(userNs) {
   return s;
 }
 
-/** Redemarre un parcours (le client repasse par un bouton d'entree du flow). */
+/** Redemarre un parcours (le client repasse par un bouton du menu). */
 export function redemarrer(userNs, typeEntree) {
   const n = neuve(typeEntree);
   sessions.set(userNs, n);
@@ -155,9 +156,12 @@ Demande-lui, avec tact et en une seule phrase, ou en est son projet : est-ce qu'
     case ETAPES.LOCALISATION:
       return `ETAPE : orientation vers une concession.
 Demande son code postal pour trouver la concession la plus proche. Des qu'il le donne, appelle localiser_concession. S'il refuse de le donner, n'insiste pas plus d'une fois.`;
+    case ETAPES.RDV:
+      return `ETAPE : prise de rendez-vous pour essayer ${s.vehicule_essai || "le vehicule retenu"} chez ${s.concession?.nom || "la concession"}.
+Il te faut son nom et le jour qui l'arrange (et le moment de la journee s'il le precise). Demande ce qui manque, en une seule question. Des que tu as le nom ET le jour, appelle confirmer_rdv, sans rien ecrire d'autre.`;
     case ETAPES.TERMINE:
       if (s.rdv_date || s.nom_client) {
-        return `ETAPE : rendez-vous demande. ${s.nom_client ? s.nom_client + " a" : "Le client a"} rempli le formulaire${
+        return `ETAPE : rendez-vous demande. ${s.nom_client ? s.nom_client + " a" : "Le client a"} demande un essai${
           s.rdv_date ? ` pour le ${s.rdv_date}${s.rdv_creneau ? ` (${s.rdv_creneau})` : ""}` : ""
         }, pour essayer ${s.vehicule_essai || "le vehicule retenu"} chez ${s.concession?.nom || "la concession"}.
 C'est FAIT : ne redemande ni son nom, ni une date, ni son code postal, et ne repropose pas de prendre rendez-vous. Reponds a ses questions s'il en a, sinon confirme simplement que la concession le recontacte pour confirmer le creneau.`;

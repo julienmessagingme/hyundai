@@ -27,11 +27,11 @@ const client = new OpenAI({
 });
 const MODEL = env.LLM_MODEL || "google/gemini-3-flash";
 const MAX_TOURS_LLM = 4; // garde-fou : au dela, on rend ce qu'on a plutot que de boucler
-// Chaque photo coute 2 requetes API (remplissage du champ + declenchement du node).
+// Chaque photo est un message WhatsApp : trois suffisent a montrer, au-dela c est une rafale.
 const MAX_PHOTOS = Number(env.PHOTOS_PAR_DEMANDE || 3);
 
 // L'horizon est stocke sous forme de code ; ces libelles sont ce que LISENT le client
-// dans le Flow et le conseiller dans le recapitulatif.
+// le conseiller dans le recapitulatif.
 const LIBELLE_PROJET = {
   prochainement: "Projet immédiat",
   plus_de_6_mois: "Projet différé, au-delà de 6 mois",
@@ -40,7 +40,7 @@ const LIBELLE_PROJET = {
 
 const CATALOGUE = catalogueCondense();
 
-// Messages d'entree envoyes par le flow quand le client clique un bouton du menu.
+// Messages d'entree : le titre du bouton de menu touche par le client.
 // Ils ne sont pas des questions : ils DEMARRENT le parcours.
 //
 // Le motif est teste sur une forme SANS ACCENTS : c'est le declenchement de tout le
@@ -109,7 +109,8 @@ CE QUE TU NE DEMANDES JAMAIS
   jamais, sous aucun pretexte, pas meme pour le faire rappeler par la concession.
 - Ne demande ni son nom, ni son adresse e-mail, ni son adresse postale. Le code
   postal est la SEULE donnee que tu lui demandes, et uniquement pour trouver la
-  concession la plus proche.
+  concession la plus proche. Une seule exception : quand il demande un rendez-vous
+  d'essai, tu lui demandes a quel nom l'enregistrer, et rien d'autre.
 
 HONNETETE
 - Tu recommandes le MEILLEUR vehicule pour le besoin exprime, pas le plus cher.
@@ -274,7 +275,7 @@ const OUTILS = [
     function: {
       name: "ouvrir_prise_de_rdv",
       description:
-        "Ouvre le formulaire de prise de rendez-vous pour un essai (le client y saisit son nom et le creneau qui l'arrange). A appeler des que le client veut prendre rendez-vous, reserver un essai ou fixer une date. La concession doit avoir ete trouvee avant, via localiser_concession.",
+        "Ouvre la prise de rendez-vous pour un essai, dans la conversation. A appeler des que le client veut prendre rendez-vous, reserver un essai ou fixer une date. La concession doit avoir ete trouvee avant, via localiser_concession.",
       parameters: {
         type: "object",
         properties: {
@@ -285,6 +286,23 @@ const OUTILS = [
           },
         },
         required: ["vehicule"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "confirmer_rdv",
+      description:
+        "Enregistre la demande d'essai et la transmet a la concession. A appeler UNIQUEMENT quand le client t'a donne son nom ET le jour qui l'arrange. N'ecris aucun message de confirmation toi-meme : il part automatiquement.",
+      parameters: {
+        type: "object",
+        properties: {
+          nom: { type: "string", description: "nom du client, tel qu'il l'a donne" },
+          date: { type: "string", description: "jour souhaite, tel que le client l'a dit (ex: samedi 6 decembre)" },
+          creneau: { type: "string", description: "moment de la journee ou heure, s'il l'a precise (ex: matin, vers 14h)" },
+        },
+        required: ["nom", "date"],
       },
     },
   },
@@ -309,7 +327,7 @@ function raccourcir(texte, max = 220) {
 }
 
 /**
- * Message de confirmation envoye au client des la soumission du formulaire.
+ * Message de confirmation envoye au client des que sa demande de rendez-vous est enregistree.
  *
  * Compose par le CODE, pas par le modele : il ne contient que des faits deja connus,
  * il doit partir instantanement, et c'est le dernier message que le client lit. Le
@@ -342,7 +360,7 @@ const LIBELLE_ENTREE = {
  * reformuler par un LLM ne ferait qu'ouvrir la porte a une erreur. Le modele n'ecrit
  * que le resume narratif de l'echange, la seule partie qui demande de la redaction.
  *
- * @param {string} nom nom saisi par le client dans le formulaire
+ * @param {string} nom nom donne par le client dans la conversation (facultatif)
  * @returns {Promise<{contenu: string, session: object}|null>} null si aucune conversation
  */
 export async function genererRecapitulatif(userNs, nom, rdv = {}) {
@@ -436,7 +454,7 @@ vendeur la lira comme un fait. Arrete-toi a ce qui a ete dit dans l'echange.`,
 /**
  * Traite un message entrant.
  * @returns {{reponse: string, sortants: Array, etape: string}}
- *   `reponse` part en synchrone dans la reponse HTTP (le flow l'affiche),
+ *   `reponse` est le texte du bot, envoye en premier,
  *   `sortants` sont pousses ensuite via l'API (cartes, GPS, menu).
  */
 export async function traiterMessage(userNs, message) {
@@ -457,8 +475,10 @@ export async function traiterMessage(userNs, message) {
   // tour de boucle suivant produit un nouveau message qui l'ecrase, redecrit les
   // vehicules et pose parfois une question d'une etape ulterieure.
   let texteFige = false;
+  // Un outil qui clot le tour (confirmer_rdv) : rappeler le modele ne servirait a rien.
+  let arreter = false;
 
-  for (let etape = 0; etape < MAX_TOURS_LLM; etape++) {
+  for (let etape = 0; etape < MAX_TOURS_LLM && !arreter; etape++) {
     const completion = await client.chat.completions.create({
       model: MODEL,
       temperature: 0.6,
@@ -661,14 +681,37 @@ export async function traiterMessage(userNs, message) {
             break;
           }
           s.vehicule_essai = v.slug;
-          sortants.push({
-            type: "flow_rdv",
-            modele: v.nom,
-            // Le gabarit du Flow est etroit : nom et ville suffisent a identifier le point de vente.
-            concession: `${s.concession.nom}, ${s.concession.ville}`,
-            projet: LIBELLE_PROJET[s.horizon_projet] || "à préciser",
-          });
-          resultat = { ouvert: true, vehicule: v.nom, concession: s.concession.nom };
+          s.etape = ETAPES.RDV;
+          resultat = {
+            ouvert: true,
+            vehicule: v.nom,
+            concession: s.concession.nom,
+            consigne:
+              "Demande-lui, en une seule question, a quel nom enregistrer la demande et quel jour l'arrangerait (et le moment de la journee). Des que tu as son nom et le jour, appelle confirmer_rdv.",
+          };
+          break;
+        }
+
+        case "confirmer_rdv": {
+          if (!s.concession || !s.vehicule_essai) {
+            resultat = { erreur: "Ouvre d'abord la prise de rendez-vous avec ouvrir_prise_de_rdv." };
+            break;
+          }
+          if (!args.nom || !args.date) {
+            resultat = { erreur: "Il manque son nom ou le jour. Demande ce qui manque." };
+            break;
+          }
+          s.nom_client = String(args.nom).trim();
+          s.rdv_date = String(args.date).trim();
+          s.rdv_creneau = args.creneau ? String(args.creneau).trim() : null;
+          s.etape = ETAPES.TERMINE;
+          // La confirmation, le recapitulatif et le retour au menu sont composes par le code
+          // apres le tour : le texte du modele ne part pas, il ferait doublon.
+          sortants.push({ type: "rdv_confirme" });
+          texte = "";
+          texteFige = true;
+          arreter = true;
+          resultat = { enregistre: true };
           break;
         }
 
@@ -698,7 +741,9 @@ export async function traiterMessage(userNs, message) {
   return {
     // Plafond de securite : un pave passe mal sur WhatsApp et la consigne de longueur
     // n'est pas toujours respectee. On coupe a la phrase, jamais au milieu d'un mot.
-    reponse: raccourcir(texte, 600) || "Je n'ai pas bien compris, pouvez-vous reformuler ?",
+    reponse: arreter
+      ? ""
+      : raccourcir(texte, 600) || "Je n'ai pas bien compris, pouvez-vous reformuler ?",
     sortants,
     etape: s.etape,
     concession: concessionTrouvee,
