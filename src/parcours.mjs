@@ -153,7 +153,7 @@ Les deux vehicules viennent d'etre envoyes avec leur photo et leur lien. Reponds
 Quand l'echange a produit assez d'elements, propose-lui de decouvrir le vehicule en vrai ou de faire un essai.`;
     case ETAPES.ESSAI:
       return `ETAPE : bascule vers l'essai.
-Propose clairement de venir decouvrir le vehicule ou d'organiser un essai. S'il accepte, demande-lui ou en est son projet, puis appelle enregistrer_qualification. S'il refuse, continue a argumenter sans insister lourdement.`;
+Propose clairement de venir decouvrir le vehicule ou d'organiser un essai. S'il accepte, demande-lui d'abord ou en est son projet (sans demander son code postal), puis appelle enregistrer_qualification : le choix entre un conseiller et un essai lui est alors propose. S'il refuse, continue a argumenter sans insister lourdement.`;
     case ETAPES.CHOIX:
       return `ETAPE : le client choisit entre un conseiller et un essai (deux boutons lui ont ete envoyes).
 S'il ecrit son choix au lieu de toucher un bouton, appelle orienter_vers_concession avec ce choix. Sinon reponds a ses questions.`;

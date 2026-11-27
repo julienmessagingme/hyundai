@@ -111,9 +111,10 @@ TON ET FORME
 CE QUE TU NE DEMANDES JAMAIS
 - Tu es sur WhatsApp : le numero de telephone du client, tu l'as DEJA. Ne le demande
   jamais, sous aucun pretexte, pas meme pour le faire rappeler par la concession.
-- Ne demande ni son nom, ni son adresse e-mail, ni son adresse postale. Le code
-  postal est la SEULE donnee que tu lui demandes, et uniquement pour trouver la
-  concession la plus proche. Pour un essai, c'est le formulaire de reservation qui
+- Ne demande ni son nom, ni son adresse e-mail, ni son adresse postale.
+- Ne demande JAMAIS son code postal toi-meme : quand il veut voir le vehicule, l'essayer
+  ou parler a quelqu'un, le code lui propose d'abord de choisir (un conseiller ou un essai)
+  et lui demande ensuite son code postal. Pour un essai, c'est le formulaire de reservation qui
   recueille son nom : tu ne le demandes jamais toi-meme.
 
 SERVICE APRES-VENTE
@@ -286,7 +287,7 @@ const OUTILS = [
     function: {
       name: "orienter_vers_concession",
       description:
-        "Oriente le client vers la concession des qu'il veut parler a quelqu'un, etre rappele, voir le vehicule en vrai ou faire un essai. choix = conseiller s'il veut etre rappele ou parler a un conseiller ; essai s'il veut reserver un essai ; laisser_choisir s'il veut avancer sans avoir dit lequel des deux. La suite (boutons, code postal, formulaire de reservation, confirmation) est geree automatiquement : n'ecris aucune confirmation toi-meme.",
+        "Oriente le client vers la concession des qu'il veut parler a quelqu'un, etre rappele, voir le vehicule en vrai ou faire un essai. choix = conseiller UNIQUEMENT s'il a dit vouloir etre rappele ou parler a un conseiller ; essai UNIQUEMENT s'il a dit vouloir reserver ou faire un essai ; laisser_choisir dans tous les autres cas (« oui pourquoi pas », « je veux le voir »). La suite (boutons, code postal, formulaire de reservation, confirmation) est geree automatiquement : n'ecris aucune confirmation toi-meme.",
       parameters: {
         type: "object",
         properties: {
@@ -652,11 +653,15 @@ export async function traiterMessage(userNs, message) {
 
     if (!msg.tool_calls?.length) {
       const rienNeSuit = !sortants.length && !texteFige;
-      if (rienNeSuit && !relanceFaite && !texte.trim().endsWith("?") && etape + 1 < MAX_TOURS_LLM) {
+      // Le code postal se demande APRES le choix conseiller ou essai, et c'est le code qui le
+      // demande (vu en reel le 2026-11-27 : le modele le demandait lui-meme, avant les boutons).
+      const cpTropTot = !s.intention && !s.concession && /code postal/i.test(texte);
+      if (rienNeSuit && !relanceFaite && etape + 1 < MAX_TOURS_LLM && (cpTropTot || !texte.trim().endsWith("?"))) {
         relanceFaite = true;
         s.messages.pop(); // ce message ne part pas : il est remplace par la reponse relancee
-        relance =
-          "Ton message ne demande rien au client, il attendrait une suite qui ne vient pas. Si tu as ce qu'il faut pour avancer (par exemple proposer deux vehicules), appelle l'outil maintenant. Sinon, reecris ton message pour qu'il se termine par une question.";
+        relance = cpTropTot
+          ? "Ne demande pas son code postal. S'il veut voir le vehicule, l'essayer ou parler a quelqu'un : si tu ne sais pas encore ou en est son projet, demande-le-lui ; sinon appelle enregistrer_qualification, ou orienter_vers_concession si c'est deja fait."
+          : "Ton message ne demande rien au client, il attendrait une suite qui ne vient pas. Si tu as ce qu'il faut pour avancer (par exemple proposer deux vehicules), appelle l'outil maintenant. Sinon, reecris ton message pour qu'il se termine par une question.";
         continue;
       }
       break;
@@ -830,6 +835,16 @@ export async function traiterMessage(userNs, message) {
         }
 
         case "orienter_vers_concession": {
+          // L'horizon du projet est ce qui fait la valeur du lead : le modele sautait la question
+          // pour aller droit a la concession. Elle se pose d'abord, en une phrase.
+          if (!s.horizon_projet) {
+            resultat = {
+              refuse: true,
+              consigne:
+                "Avant d'orienter, demande-lui en une phrase ou en est son projet (changer de voiture prochainement, ou se renseigner pour plus tard), sans demander son code postal. Des qu'il repond, appelle enregistrer_qualification.",
+            };
+            break;
+          }
           const o = orienter(s, args.choix, args.vehicule);
           sortants.push(...o.sortants);
           if (o.texte) {
