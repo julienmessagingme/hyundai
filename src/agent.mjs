@@ -95,6 +95,9 @@ function promptSysteme(s) {
 TON ET FORME
 - Tu ecris comme sur WhatsApp : phrases courtes, chaleureuses, jamais de pave.
 - TROIS phrases maximum par message. C'est une limite stricte, pas une indication.
+- Chaque message se TERMINE par une question ou une invitation claire a repondre : le
+  client ne doit jamais attendre une suite qui ne vient pas. Seule exception : quand des
+  cartes, des boutons ou un formulaire partent juste apres ton message.
 - Une seule question a la fois. Jamais deux questions dans le meme message.
 - Ne repose jamais une question dont tu viens toi-meme de donner la reponse.
 - Pas de listes a puces, pas de markdown, pas de titres, pas de saut de ligne
@@ -612,19 +615,40 @@ export async function traiterMessage(userNs, message) {
   // Un outil qui clot le tour (localisation ou choix conclus par le code) : rappeler le modele ne servirait a rien.
   let arreter = false;
 
+  // Un message qui ne demande rien laisse le client attendre une suite qui ne vient pas (mesure le
+  // 2026-11-27 : « la recharge a domicile permet de belles economies. », puis plus rien, alors que
+  // les deux vehicules auraient du partir). La consigne ne suffit pas : on relance UNE fois.
+  let relance = null;
+  let relanceFaite = false;
+
   for (let etape = 0; etape < MAX_TOURS_LLM && !arreter; etape++) {
     const completion = await client.chat.completions.create({
       model: MODEL,
       temperature: 0.6,
-      messages: [{ role: "system", content: promptSysteme(s) }, ...s.messages],
+      messages: [
+        { role: "system", content: promptSysteme(s) },
+        ...s.messages,
+        ...(relance ? [{ role: "system", content: relance }] : []),
+      ],
       tools: OUTILS,
     });
+    relance = null;
 
     const msg = completion.choices[0].message;
     s.messages.push(msg);
     if (msg.content && !texteFige) texte = msg.content;
 
-    if (!msg.tool_calls?.length) break;
+    if (!msg.tool_calls?.length) {
+      const rienNeSuit = !sortants.length && !texteFige;
+      if (rienNeSuit && !relanceFaite && !texte.trim().endsWith("?") && etape + 1 < MAX_TOURS_LLM) {
+        relanceFaite = true;
+        s.messages.pop(); // ce message ne part pas : il est remplace par la reponse relancee
+        relance =
+          "Ton message ne demande rien au client, il attendrait une suite qui ne vient pas. Si tu as ce qu'il faut pour avancer (par exemple proposer deux vehicules), appelle l'outil maintenant. Sinon, reecris ton message pour qu'il se termine par une question.";
+        continue;
+      }
+      break;
+    }
 
     for (const appel of msg.tool_calls) {
       let resultat;
