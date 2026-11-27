@@ -115,14 +115,14 @@ export const BOUTON_SAV = "Service après-vente";
 const IMAGE_ACCUEIL =
   env.MBA_IMAGE_ACCUEIL || "https://raw.githubusercontent.com/julienmessagingme/hyundai/main/public/accueil.jpg";
 export const MENU = boutons(
-  "Bonjour ! Je suis le conseiller virtuel Hyundai.\n\nAppuyez sur un des boutons ci-dessous, ou posez-nous directement votre question !",
+  "Bonjour ! Je suis le conseiller virtuel Hyundai. Je peux vous présenter nos modèles et nos offres, vous envoyer des photos, ou répondre à vos questions sur un véhicule.\n\nAppuyez sur un des boutons ci-dessous, ou posez-nous directement votre question !",
   ["Véhicule neuf", "Véhicule LOA", BOUTON_SAV],
   IMAGE_ACCUEIL
 );
 
 export const envoyerMenu = (contactId) => envoyer(contactId, MENU);
 
-// Le dernier message d'un parcours (rappel demandé, essai réservé) porte ce bouton plutôt que de
+// Le dernier message d'un parcours (rappel demandé, essai réservé, demande SAV) porte ce bouton plutôt que de
 // renvoyer le menu de démarrage : le client reprend l'échange là où il en était.
 export const BOUTON_REPRENDRE = "Reprendre l'échange";
 export const envoyerAvecReprise = (contactId, texte) => envoyer(contactId, boutons(texte, [BOUTON_REPRENDRE]));
