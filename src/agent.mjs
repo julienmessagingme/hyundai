@@ -332,6 +332,24 @@ const OUTILS = [
 export const BOUTON_CONSEILLER = "Un conseiller";
 export const BOUTON_ESSAI = "Réserver un essai";
 
+// Chaque vehicule, reconnu par son nom ecrit d'un bloc (« IONIQ 6 N » -> « ioniq6n ») ; le nom
+// sans sa motorisation (« tucson ») sert de repli. Les plus longs d'abord : « ioniq 6 n » ne doit
+// pas etre lu « ioniq 6 ».
+const compact = (t) => normaliser(t).replace(/[^a-z0-9]/g, "");
+const NOMS_VEHICULES = vehiculesConseillables
+  .flatMap((v) => {
+    const plein = compact(v.nom);
+    const base = compact(v.nom.replace(/\b(hybrid|plug-in|electric)\b/gi, ""));
+    return base && base !== plein ? [{ cle: plein, slug: v.slug }, { cle: base, slug: v.slug }] : [{ cle: plein, slug: v.slug }];
+  })
+  .sort((a, b) => b.cle.length - a.cle.length);
+
+/** Le vehicule dont parle le client dans ce message, ou null. */
+export function vehiculeCite(message) {
+  const t = compact(message);
+  return NOMS_VEHICULES.find((n) => n.cle.length >= 3 && t.includes(n.cle))?.slug || null;
+}
+
 /** Le clic sur l'un des deux boutons, ou null. */
 function choixDuBouton(message) {
   const t = normaliser(message).trim();
@@ -612,12 +630,15 @@ export async function traiterMessage(userNs, message) {
   let s = entree ? redemarrer(userNs, entree) : session(userNs);
   s.tours++;
 
-  // Un clic sur « Un conseiller » ou « Réserver un essai » : si la concession est deja connue,
-  // le code conclut seul, sans appel au modele. Sinon le modele demande le code postal.
+  // Un vehicule cite par le client, meme sans carte ni photos : c'est lui qui sera pre-selectionne
+  // dans le formulaire d'essai.
+  const cite = vehiculeCite(message);
+  if (cite) s.dernier_vehicule = cite;
+
   // Le code tient la sortie vers la concession : un clic sur « Un conseiller » ou « Réserver un
   // essai », ou le code postal attendu, sont traités sans le modèle, qui s'en écartait.
   const choix = choixDuBouton(message);
-  const cpAttendu = s.etape === ETAPES.LOCALISATION && s.intention ? message.match(/d{5}/)?.[0] : null;
+  const cpAttendu = s.etape === ETAPES.LOCALISATION && s.intention ? message.match(/\b\d{5}\b/)?.[0] : null;
   const direct = choix ? orienter(s, choix) : cpAttendu ? await localiser(userNs, s, cpAttendu) : null;
   if (direct?.texte) {
     s.messages.push({ role: "user", content: message }, { role: "assistant", content: direct.texte });

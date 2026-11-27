@@ -40,7 +40,7 @@ const schemaEvenement = z.object({
 
 /** « Bonjour », « salut ! », « hello » : un premier message qui n'attend que le menu. */
 function estUneSalutation(message) {
-  const t = normaliser(message).replace(/[^a-zs]/g, " ").trim();
+  const t = normaliser(message).replace(/[^a-z\s]/g, " ").trim();
   const mots = t.split(/s+/).filter(Boolean);
   return mots.length <= 3 && (mots.length === 0 || /^(bonjour|bonsoir|salut|hello|coucou|hey|bjr|slt|cc|hi|yo|allo)$/.test(mots[0]));
 }
