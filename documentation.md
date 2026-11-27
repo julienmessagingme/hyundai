@@ -49,7 +49,9 @@ le quota quotidien d'envois de l'API, seul le plafond par minute s'applique.
 | texte du modèle | `text` |
 | carte véhicule | `interactive` `cta_url` : photo en en-tête, nom et argumentaire, bouton « Voir le modèle » |
 | photo | `image` |
-| concession | `location` (épingle), puis `interactive` `button` : description, « Programmer un essai » / « Être rappelé » |
+| lieu | `location` : l'épingle de la concession |
+| boutons | `interactive` `button` : « Un conseiller » / « Réserver un essai » |
+| formulaire RDV | `interactive` `flow` : le WhatsApp Flow `MBA_FLOW_RDV_ID`, écran `RDV`, jeton `rdv`, ouvert avec ses données |
 | menu | `interactive` `button` : « Véhicule neuf », « Véhicule LOA », « Service après-vente » |
 | formulaire SAV | `interactive` `flow` : le WhatsApp Flow `MBA_FLOW_SAV_ID`, écran `SAV`, jeton `sav` |
 
@@ -138,12 +140,29 @@ webhook-id / webhook-timestamp / webhook-signature   (Standard Webhooks)
 - Message sans texte (image, sticker) : le bot demande de l'écrire. Un vocal arrive
   transcrit.
 
-### Prise de rendez-vous
+### Sortie vers la concession : conseiller ou essai
 
-Dans le fil : `ouvrir_prise_de_rdv` fait demander le nom et le jour, `confirmer_rdv` les
-enregistre. Le serveur envoie alors une confirmation composée par le code, écrit le
-récapitulatif (format mail) dans le champ `recap_rdv` de la fiche du contact, puis
-renvoie le menu, en dernier.
+Tenue par le CODE (`orienter`, `localiser`, `conclure` dans `src/agent.mjs`), le modèle ne fait
+que dire ce que veut le client (outil `orienter_vers_concession`). Un clic sur « Un
+conseiller » ou « Réserver un essai », et le code postal attendu à l'étape `localisation`,
+sont traités sans appel au modèle : mesuré le 2026-11-27, le modèle repartait sur la
+découverte au lieu de demander le code postal.
+
+- `enregistrer_qualification` (intéressé) ou un client qui veut avancer sans choisir : les
+  deux boutons. Code postal reçu sans choix fait : épingle puis les deux boutons.
+- **Conseiller** : épingle, « Un conseiller de X vous rappelle », puis `finaliserRappel`
+  (`src/rdv.mjs`) écrit le récapitulatif dans `recap_rdv` et renvoie le menu.
+- **Essai** : épingle et le Flow `flows/rdv.json`, ouvert avec `donneesFormulaireRdv` :
+  concession, liste des véhicules conseillables avec celui du client pré-sélectionné
+  (`init-value`), calendrier de J+1 à J+30, dimanches exclus (fuseau Europe/Paris). Les
+  clés de ces données doivent rester celles du `data` de l'écran `RDV`. Le retour
+  (`formulaire: "rdv"`) passe par `traiterReponseRdv` : Zod, confirmation composée par le
+  code, récapitulatif sur la fiche, menu. Sans `MBA_FLOW_RDV_ID`, un essai devient un
+  rappel.
+- Hors zone (aucune concession à moins de 150 km) : rappel par « un conseiller Hyundai »,
+  sans concession nommée ni épingle.
+
+Les créneaux du formulaire sont des souhaits : aucun agenda de concession n'est consulté.
 
 ### Formulaire SAV
 

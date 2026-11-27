@@ -157,12 +157,30 @@ export const envoyerLieu = (contactId, c) =>
     },
   });
 
-/** Épingle GPS de la concession, puis sa description avec les deux suites possibles. */
-async function envoyerConcession(contactId, c, description) {
-  const lieu = await envoyerLieu(contactId, c);
-  if (!lieu.ok) return lieu;
-  await sleep(GAP_MS);
-  return envoyer(contactId, boutons(description, ["Programmer un essai", "Être rappelé"]));
+// Le WhatsApp Flow de réservation d'essai (flows/rdv.json). Il s'ouvre avec ses données : la
+// concession, la liste des véhicules (celui du client pré-sélectionné) et le calendrier
+// (`donneesFormulaireRdv`, src/agent.mjs). Sa réponse revient avec `formulaire: "rdv"`.
+const FLOW_RDV_ID = env.MBA_FLOW_RDV_ID;
+
+function formulaireRdv(donnees) {
+  return {
+    type: "interactive",
+    interactive: {
+      type: "flow",
+      body: { text: "Choisissez le véhicule, le jour et l'heure de votre essai." },
+      action: {
+        name: "flow",
+        parameters: {
+          flow_message_version: "3",
+          flow_id: FLOW_RDV_ID,
+          flow_token: "rdv",
+          flow_cta: "Réserver mon essai",
+          flow_action: "navigate",
+          flow_action_payload: { screen: "RDV", data: donnees },
+        },
+      },
+    },
+  };
 }
 
 /**
@@ -191,7 +209,9 @@ export async function envoyerSortants(contactId, sortants) {
     }
     if (m.type === "vehicule") resultats.push(await envoyer(contactId, carteVehicule(m)));
     else if (m.type === "photo") resultats.push(await envoyer(contactId, { type: "image", image: { link: m.url } }));
-    else if (m.type === "concession") resultats.push(await envoyerConcession(contactId, m.concession, m.description));
+    else if (m.type === "lieu") resultats.push(await envoyerLieu(contactId, m.concession));
+    else if (m.type === "boutons") resultats.push(await envoyer(contactId, boutons(m.texte, m.titres)));
+    else if (m.type === "formulaire_rdv") resultats.push(await envoyer(contactId, formulaireRdv(m.donnees)));
     else if (m.type === "menu") resultats.push(await envoyerMenu(contactId));
     else if (m.type === "formulaire_sav") resultats.push(await envoyerFormulaireSav(contactId));
     await sleep(GAP_MS);

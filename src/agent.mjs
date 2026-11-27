@@ -10,6 +10,7 @@ import {
   faqVehicule,
   vehiculeParSlug,
   photosVehicule,
+  vehiculesConseillables,
 } from "./catalogue.mjs";
 import { concessionsProches } from "./concessions.mjs";
 import {
@@ -109,8 +110,8 @@ CE QUE TU NE DEMANDES JAMAIS
   jamais, sous aucun pretexte, pas meme pour le faire rappeler par la concession.
 - Ne demande ni son nom, ni son adresse e-mail, ni son adresse postale. Le code
   postal est la SEULE donnee que tu lui demandes, et uniquement pour trouver la
-  concession la plus proche. Une seule exception : quand il demande un rendez-vous
-  d'essai, tu lui demandes a quel nom l'enregistrer, et rien d'autre.
+  concession la plus proche. Pour un essai, c'est le formulaire de reservation qui
+  recueille son nom : tu ne le demandes jamais toi-meme.
 
 SERVICE APRES-VENTE
 - Si le client parle d'un vehicule qu'il possede deja (panne, voyant, garantie,
@@ -280,36 +281,20 @@ const OUTILS = [
   {
     type: "function",
     function: {
-      name: "ouvrir_prise_de_rdv",
+      name: "orienter_vers_concession",
       description:
-        "Ouvre la prise de rendez-vous pour un essai, dans la conversation. A appeler des que le client veut prendre rendez-vous, reserver un essai ou fixer une date. La concession doit avoir ete trouvee avant, via localiser_concession.",
+        "Oriente le client vers la concession des qu'il veut parler a quelqu'un, etre rappele, voir le vehicule en vrai ou faire un essai. choix = conseiller s'il veut etre rappele ou parler a un conseiller ; essai s'il veut reserver un essai ; laisser_choisir s'il veut avancer sans avoir dit lequel des deux. La suite (boutons, code postal, formulaire de reservation, confirmation) est geree automatiquement : n'ecris aucune confirmation toi-meme.",
       parameters: {
         type: "object",
         properties: {
+          choix: { type: "string", enum: ["conseiller", "essai", "laisser_choisir"] },
           vehicule: {
             type: "string",
             description:
-              "slug du vehicule que le client veut ESSAYER. S'il en a evoque plusieurs, retiens celui vers lequel il penche.",
+              "slug du vehicule vers lequel il penche, s'il en a un en tete. Il sera pre-selectionne dans le formulaire d'essai.",
           },
         },
-        required: ["vehicule"],
-      },
-    },
-  },
-  {
-    type: "function",
-    function: {
-      name: "confirmer_rdv",
-      description:
-        "Enregistre la demande d'essai et la transmet a la concession. A appeler UNIQUEMENT quand le client t'a donne son nom ET le jour qui l'arrange. N'ecris aucun message de confirmation toi-meme : il part automatiquement.",
-      parameters: {
-        type: "object",
-        properties: {
-          nom: { type: "string", description: "nom du client, tel qu'il l'a donne" },
-          date: { type: "string", description: "jour souhaite, tel que le client l'a dit (ex: samedi 6 decembre)" },
-          creneau: { type: "string", description: "moment de la journee ou heure, s'il l'a precise (ex: matin, vers 14h)" },
-        },
-        required: ["nom", "date"],
+        required: ["choix"],
       },
     },
   },
@@ -327,11 +312,127 @@ const OUTILS = [
     function: {
       name: "retour_menu_principal",
       description:
-        "Ramene le client au menu principal. A appeler UNIQUEMENT apres l'avoir remercie lorsqu'il a demande a etre rappele par la concession.",
+        "Ramene le client au menu principal, quand il veut repartir de zero ou explorer autre chose.",
       parameters: { type: "object", properties: {} },
     },
   },
 ];
+
+// Les deux suites proposees quand le client veut avancer. Titres de bouton : 20 caracteres
+// au plus (borne de Meta), et c'est leur texte qui revient quand le client les touche.
+export const BOUTON_CONSEILLER = "Un conseiller";
+export const BOUTON_ESSAI = "Réserver un essai";
+
+/** Le clic sur l'un des deux boutons, ou null. */
+function choixDuBouton(message) {
+  const t = normaliser(message).trim();
+  if (t === normaliser(BOUTON_CONSEILLER)) return "conseiller";
+  if (t === normaliser(BOUTON_ESSAI)) return "essai";
+  return null;
+}
+
+/**
+ * Le parcours de sortie vers la concession, tenu par le CODE : le modele ne fait que dire
+ * ce que le client veut (outil orienter_vers_concession), les boutons y menent aussi.
+ * @returns {{sortants: Array, texte?: string, consigne?: string}} `texte` : le message a
+ *   envoyer tel quel (le tour s'arrete) ; sinon `consigne` : ce que le modele doit dire.
+ */
+function orienter(s, choix, slug) {
+  const v = slug ? vehiculeParSlug(slug) : null;
+  if (v) s.vehicule_essai = v.slug;
+  if (choix === "laisser_choisir") {
+    s.etape = ETAPES.CHOIX;
+    return {
+      sortants: [
+        {
+          type: "boutons",
+          texte: "Préférez-vous échanger avec un conseiller, ou réserver directement un essai ?",
+          titres: [BOUTON_CONSEILLER, BOUTON_ESSAI],
+        },
+      ],
+      consigne:
+        "Deux boutons partent juste apres ton message (un conseiller, ou reserver un essai). Ecris UNE phrase courte et chaleureuse qui y mene, sans poser de question.",
+    };
+  }
+  s.intention = choix === "essai" ? "essai" : "conseiller";
+  if (!s.concession && !s.hors_zone) {
+    s.etape = ETAPES.LOCALISATION;
+    const pour = s.intention === "essai" ? " où faire votre essai" : " qui vous rappellera";
+    return { sortants: [], texte: `Pour trouver la concession la plus proche${pour}, quel est votre code postal ?` };
+  }
+  return conclure(s);
+}
+
+/**
+ * Le code postal reçu : concession la plus proche (jamais au-delà de 150 km), son épingle, puis
+ * la suite choisie, ou les deux boutons si le client n'a pas encore choisi.
+ * @returns {Promise<{sortants: Array, texte?: string, consigne?: string}|null>} null : code postal inconnu.
+ */
+async function localiser(userNs, s, codePostal) {
+  const proches = await concessionsProches(codePostal, 1);
+  if (!proches) return null;
+  s.code_postal = proches.origine.code_postal;
+  s.hors_zone = Boolean(proches.trop_loin);
+  s.concession = proches.trop_loin ? null : proches.resultats[0];
+  const o = s.intention ? conclure(s) : orienter(s, "laisser_choisir");
+  enregistrerLead(userNs, s);
+  return { ...o, sortants: [...(s.concession ? [{ type: "lieu", concession: s.concession }] : []), ...o.sortants] };
+}
+
+/** Concession connue (ou hors zone) et choix fait : le message final, compose par le code. */
+function conclure(s) {
+  const c = s.concession;
+  if (s.intention === "essai" && c && env.MBA_FLOW_RDV_ID) {
+    s.etape = ETAPES.RDV;
+    return {
+      sortants: [{ type: "formulaire_rdv", donnees: donneesFormulaireRdv(s) }],
+      texte: `La concession la plus proche est ${c.nom}, à ${c.distance_km} km. Choisissez le jour et l'heure de votre essai dans le formulaire ci-dessous.`,
+    };
+  }
+  // Un conseiller, ou un essai qui ne peut pas passer par le formulaire : la concession rappelle.
+  s.etape = ETAPES.TERMINE;
+  s.rappel_demande = true;
+  const qui = c ? `Un conseiller de ${c.nom}` : "Un conseiller Hyundai";
+  const objet = s.intention === "essai" ? " pour organiser votre essai" : "";
+  return {
+    sortants: [{ type: "rappel" }],
+    texte: `Merci ! ${qui} vous rappelle très vite${objet}, au numéro de cette conversation.`,
+  };
+}
+
+/** Une date AAAA-MM-JJ, decalee de `jours`, sans dependre du fuseau de la machine. */
+function decaler(iso, jours) {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + jours);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * Les donnees passees au formulaire de reservation a son ouverture : la concession, la liste
+ * des vehicules avec celui du client pre-selectionne, et un calendrier de demain a J+30 sans
+ * les dimanches. Doivent correspondre au `data` de l'ecran RDV de flows/rdv.json.
+ */
+export function donneesFormulaireRdv(s, aujourdhui = new Date()) {
+  const c = s.concession;
+  const vehicules = vehiculesConseillables.map((v) => ({ id: v.slug, title: v.nom.slice(0, 30) }));
+  const choisi = vehiculeParSlug(s.vehicule_essai) || vehiculeParSlug(s.vehicules_proposes[0]);
+  const jour = aujourdhui.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+  const dateMin = decaler(jour, 1);
+  const dateMax = decaler(jour, 30);
+  const dimanches = [];
+  for (let i = 1; i <= 30; i++) {
+    const d = decaler(jour, i);
+    if (new Date(`${d}T12:00:00Z`).getUTCDay() === 0) dimanches.push(d);
+  }
+  return {
+    concession: `${c.nom}, ${c.adresse}, ${c.code_postal} ${c.commune}`,
+    vehicules,
+    vehicule: choisi && vehicules.some((v) => v.id === choisi.slug) ? choisi.slug : vehicules[0].id,
+    date_min: dateMin,
+    date_max: dateMax,
+    dimanches,
+  };
+}
 
 /** Argumentaire trop long = carte WhatsApp illisible. On coupe proprement a la phrase. */
 function raccourcir(texte, max = 220) {
@@ -396,6 +497,9 @@ export async function genererRecapitulatif(userNs, nom, rdv = {}) {
       .filter((m) => (m.role === "user" || m.role === "assistant") && m.content)
       .map((m) => `${m.role === "user" ? "Client" : "Conseiller"} : ${m.content}`)
       .join("\n");
+    // Conversation expiree ou demande faite d'emblee : rien a resumer, et le modele refuse un
+    // message vide.
+    if (!echanges) throw new Error("aucun echange ecrit");
     const completion = await client.chat.completions.create({
       model: MODEL,
       temperature: 0.3,
@@ -434,26 +538,28 @@ vendeur la lira comme un fait. Arrete-toi a ce qui a ete dit dans l'echange.`,
     : "";
 
   const lignes = [
-    `DEMANDE D'ESSAI — ${v ? v.nom : "véhicule à préciser"}`,
+    s.intention === "conseiller"
+      ? `DEMANDE DE RAPPEL : ${v ? v.nom : "véhicule à préciser"}`
+      : `DEMANDE D'ESSAI : ${v ? v.nom : "véhicule à préciser"}`,
     "",
-    "— L'ESSENTIEL —",
+    "L'ESSENTIEL",
     `Client : ${s.nom_client || "non communiqué"}`,
     s.rdv_date
-      ? `Créneau demandé : ${s.rdv_date}${s.rdv_creneau ? ` — ${s.rdv_creneau}` : ""}`
+      ? `Créneau demandé : ${s.rdv_date}${s.rdv_creneau ? `, ${s.rdv_creneau}` : ""}`
       : null,
-    `Véhicule à essayer : ${v ? v.nom : "à préciser"}${specs ? ` (${specs})` : ""}`,
+    `${s.intention === "conseiller" ? "Véhicule qui l'intéresse" : "Véhicule à essayer"} : ${v ? v.nom : "à préciser"}${specs ? ` (${specs})` : ""}`,
     `Type de demande : ${LIBELLE_ENTREE[s.type_entree] || "non précisé"}`,
     `Horizon du projet : ${LIBELLE_PROJET[s.horizon_projet] || "à préciser"}`,
     c
       ? `Concession : ${c.nom}, ${c.adresse}, ${c.code_postal} ${c.commune} (à ${c.distance_km} km du client)`
       : "Concession : non déterminée",
     "",
-    "— SON BESOIN, TEL QU'IL L'A EXPRIMÉ —",
+    "SON BESOIN, TEL QU'IL L'A EXPRIMÉ",
     `Foyer : ${s.foyer || "non précisé"}`,
     `Usage : ${s.usage || "non précisé"}`,
     `Motivation : ${s.sensibilite_carbone || "non précisé"}`,
     "",
-    "— RÉSUMÉ DE L'ÉCHANGE —",
+    "RÉSUMÉ DE L'ÉCHANGE",
     resume,
     "",
     s.vehicules_proposes.length
@@ -479,6 +585,18 @@ export async function traiterMessage(userNs, message) {
   let s = entree ? redemarrer(userNs, entree) : session(userNs);
   s.tours++;
 
+  // Un clic sur « Un conseiller » ou « Réserver un essai » : si la concession est deja connue,
+  // le code conclut seul, sans appel au modele. Sinon le modele demande le code postal.
+  // Le code tient la sortie vers la concession : un clic sur « Un conseiller » ou « Réserver un
+  // essai », ou le code postal attendu, sont traités sans le modèle, qui s'en écartait.
+  const choix = choixDuBouton(message);
+  const cpAttendu = s.etape === ETAPES.LOCALISATION && s.intention ? message.match(/d{5}/)?.[0] : null;
+  const direct = choix ? orienter(s, choix) : cpAttendu ? await localiser(userNs, s, cpAttendu) : null;
+  if (direct?.texte) {
+    s.messages.push({ role: "user", content: message }, { role: "assistant", content: direct.texte });
+    return { reponse: direct.texte, sortants: direct.sortants, etape: s.etape, concession: s.concession, tours: s.tours };
+  }
+
   const sortants = [];
   let concessionTrouvee = null;
 
@@ -491,7 +609,7 @@ export async function traiterMessage(userNs, message) {
   // tour de boucle suivant produit un nouveau message qui l'ecrase, redecrit les
   // vehicules et pose parfois une question d'une etape ulterieure.
   let texteFige = false;
-  // Un outil qui clot le tour (confirmer_rdv) : rappeler le modele ne servirait a rien.
+  // Un outil qui clot le tour (localisation ou choix conclus par le code) : rappeler le modele ne servirait a rien.
   let arreter = false;
 
   for (let etape = 0; etape < MAX_TOURS_LLM && !arreter; etape++) {
@@ -646,88 +764,44 @@ export async function traiterMessage(userNs, message) {
         case "enregistrer_qualification": {
           s.interesse_essai = args.interesse_essai;
           s.horizon_projet = args.horizon_projet;
-          s.etape = args.interesse_essai ? ETAPES.LOCALISATION : ETAPES.PROPOSITION;
-          resultat = {
-            enregistre: true,
-            suite: args.interesse_essai
-              ? "Demande maintenant son code postal pour trouver la concession la plus proche."
-              : "Il ne souhaite pas d'essai pour l'instant : continue a repondre a ses questions.",
-          };
+          if (!args.interesse_essai) {
+            s.etape = ETAPES.PROPOSITION;
+            resultat = { enregistre: true, suite: "Il ne souhaite pas d'essai pour l'instant : continue a repondre a ses questions." };
+            break;
+          }
+          // Interesse : le client choisit lui-meme entre un conseiller et un essai.
+          const o = orienter(s, "laisser_choisir");
+          sortants.push(...o.sortants);
+          resultat = { enregistre: true, consigne: o.consigne };
           break;
         }
 
         case "localiser_concession": {
-          const proches = await concessionsProches(args.code_postal, 1);
-          if (!proches) {
+          const o = await localiser(userNs, s, args.code_postal);
+          if (!o) {
             resultat = { erreur: "code postal non reconnu, redemande-le." };
             break;
           }
-          if (proches.trop_loin) {
-            // Garde-fou : le reseau ne couvre que la metropole.
-            resultat = {
-              aucune_concession: true,
-              consigne:
-                "Aucune concession Hyundai proche. Dis-le honnetement et propose de le faire rappeler sans indiquer de concession.",
-            };
-            break;
+          concessionTrouvee = s.concession;
+          sortants.push(...o.sortants);
+          if (o.texte) {
+            texte = o.texte;
+            texteFige = true;
+            arreter = true;
           }
-          const c = proches.resultats[0];
-          s.code_postal = proches.origine.code_postal;
-          s.concession = c;
-          s.etape = ETAPES.TERMINE;
-          concessionTrouvee = c;
-          const description = `${c.nom}\n${c.adresse}, ${c.code_postal} ${c.commune}\nA ${c.distance_km} km de chez vous`;
-          sortants.push({ type: "concession", concession: c, description });
-          enregistrerLead(userNs, s);
-          resultat = { envoye: true, concession: c.nom, distance_km: c.distance_km };
+          resultat = o.texte ? { fait: true } : { concession: s.concession?.nom || null, consigne: o.consigne };
           break;
         }
 
-        case "ouvrir_prise_de_rdv": {
-          const v = vehiculeParSlug(args.vehicule);
-          if (!v) {
-            resultat = { erreur: `vehicule inconnu : ${args.vehicule}` };
-            break;
+        case "orienter_vers_concession": {
+          const o = orienter(s, args.choix, args.vehicule);
+          sortants.push(...o.sortants);
+          if (o.texte) {
+            texte = o.texte;
+            texteFige = true;
+            arreter = true;
           }
-          if (!s.concession) {
-            resultat = {
-              erreur:
-                "Aucune concession connue. Demande d'abord son code postal et appelle localiser_concession.",
-            };
-            break;
-          }
-          s.vehicule_essai = v.slug;
-          s.etape = ETAPES.RDV;
-          resultat = {
-            ouvert: true,
-            vehicule: v.nom,
-            concession: s.concession.nom,
-            consigne:
-              "Demande-lui, en une seule question, a quel nom enregistrer la demande et quel jour l'arrangerait (et le moment de la journee). Des que tu as son nom et le jour, appelle confirmer_rdv.",
-          };
-          break;
-        }
-
-        case "confirmer_rdv": {
-          if (!s.concession || !s.vehicule_essai) {
-            resultat = { erreur: "Ouvre d'abord la prise de rendez-vous avec ouvrir_prise_de_rdv." };
-            break;
-          }
-          if (!args.nom || !args.date) {
-            resultat = { erreur: "Il manque son nom ou le jour. Demande ce qui manque." };
-            break;
-          }
-          s.nom_client = String(args.nom).trim();
-          s.rdv_date = String(args.date).trim();
-          s.rdv_creneau = args.creneau ? String(args.creneau).trim() : null;
-          s.etape = ETAPES.TERMINE;
-          // La confirmation, le recapitulatif et le retour au menu sont composes par le code
-          // apres le tour : le texte du modele ne part pas, il ferait doublon.
-          sortants.push({ type: "rdv_confirme" });
-          texte = "";
-          texteFige = true;
-          arreter = true;
-          resultat = { enregistre: true };
+          resultat = o.texte ? { fait: true } : { consigne: o.consigne };
           break;
         }
 
@@ -777,7 +851,7 @@ export async function traiterMessage(userNs, message) {
     // Plafond de securite : un pave passe mal sur WhatsApp et la consigne de longueur
     // n'est pas toujours respectee. On coupe a la phrase, jamais au milieu d'un mot.
     reponse: arreter
-      ? ""
+      ? texte
       : raccourcir(texte, 600) || "Je n'ai pas bien compris, pouvez-vous reformuler ?",
     sortants,
     etape: s.etape,

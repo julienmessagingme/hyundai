@@ -1,0 +1,168 @@
+{
+  "version": "7.1",
+  "screens": [
+    {
+      "id": "RDV",
+      "title": "Réserver un essai",
+      "terminal": true,
+      "data": {
+        "concession": {
+          "type": "string",
+          "__example__": "Hyundai Paris, 155 Rue Nationale, 75013 Paris"
+        },
+        "vehicules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            }
+          },
+          "__example__": [
+            {
+              "id": "tucson-hybrid",
+              "title": "TUCSON Hybrid"
+            },
+            {
+              "id": "kona-electric",
+              "title": "KONA Electric"
+            }
+          ]
+        },
+        "vehicule": {
+          "type": "string",
+          "__example__": "tucson-hybrid"
+        },
+        "date_min": {
+          "type": "string",
+          "__example__": "2026-11-28"
+        },
+        "date_max": {
+          "type": "string",
+          "__example__": "2026-12-27"
+        },
+        "dimanches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "__example__": [
+            "2026-11-29"
+          ]
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextSubheading",
+            "text": "Votre essai en concession"
+          },
+          {
+            "type": "TextBody",
+            "text": "${data.concession}"
+          },
+          {
+            "type": "Dropdown",
+            "name": "vehicule",
+            "label": "Véhicule à essayer",
+            "required": true,
+            "data-source": "${data.vehicules}",
+            "init-value": "${data.vehicule}"
+          },
+          {
+            "type": "DatePicker",
+            "name": "date",
+            "label": "Jour souhaité",
+            "required": true,
+            "min-date": "${data.date_min}",
+            "max-date": "${data.date_max}",
+            "unavailable-dates": "${data.dimanches}"
+          },
+          {
+            "type": "Dropdown",
+            "name": "creneau",
+            "label": "Heure souhaitée",
+            "required": true,
+            "data-source": [
+              {
+                "id": "09:00",
+                "title": "09 h"
+              },
+              {
+                "id": "10:00",
+                "title": "10 h"
+              },
+              {
+                "id": "11:00",
+                "title": "11 h"
+              },
+              {
+                "id": "12:00",
+                "title": "12 h"
+              },
+              {
+                "id": "14:00",
+                "title": "14 h"
+              },
+              {
+                "id": "15:00",
+                "title": "15 h"
+              },
+              {
+                "id": "16:00",
+                "title": "16 h"
+              },
+              {
+                "id": "17:00",
+                "title": "17 h"
+              },
+              {
+                "id": "18:00",
+                "title": "18 h"
+              }
+            ]
+          },
+          {
+            "type": "TextInput",
+            "name": "prenom",
+            "label": "Prénom",
+            "input-type": "text",
+            "required": true
+          },
+          {
+            "type": "TextInput",
+            "name": "nom",
+            "label": "Nom",
+            "input-type": "text",
+            "required": true
+          },
+          {
+            "type": "TextCaption",
+            "text": "La concession vous recontacte pour confirmer le créneau."
+          },
+          {
+            "type": "Footer",
+            "label": "Réserver",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "formulaire": "rdv",
+                "vehicule": "${form.vehicule}",
+                "date": "${form.date}",
+                "creneau": "${form.creneau}",
+                "prenom": "${form.prenom}",
+                "nom": "${form.nom}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

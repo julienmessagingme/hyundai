@@ -13,8 +13,8 @@ const SCENARIO = [
   "il fait quelle taille de coffre le premier ?",
   "ok ça m'intéresse, je peux le voir quelque part ?",
   "on veut changer de voiture d'ici 2 mois",
+  "Un conseiller",
   "j'habite au 75011",
-  "être rappelé",
 ];
 
 const ETAPES_ATTENDUES = ["proposition", "localisation", "termine"];
@@ -22,7 +22,7 @@ const ETAPES_ATTENDUES = ["proposition", "localisation", "termine"];
 let vus = new Set();
 let vehiculesPousses = 0;
 let concessionPoussee = false;
-let menuPousse = false;
+let rappelDemande = false;
 
 for (const [i, message] of SCENARIO.entries()) {
   const t0 = Date.now();
@@ -39,13 +39,14 @@ for (const [i, message] of SCENARIO.entries()) {
       console.log(`    -> CARTE : ${s.nom}`);
       console.log(`         argu  : ${s.argumentaire}`);
       console.log(`         photo : ${s.photo ? "ok" : "MANQUANTE"}   lien : ${s.url ? "ok" : "MANQUANT"}`);
-    } else if (s.type === "concession") {
+    } else if (s.type === "lieu") {
       concessionPoussee = true;
-      console.log(`    -> GPS   : ${s.concession.latitude}, ${s.concession.longitude}`);
-      console.log(`         desc  : ${s.description.replace(/\n/g, " / ")}`);
-    } else if (s.type === "menu") {
-      menuPousse = true;
-      console.log(`    -> MENU PRINCIPAL`);
+      console.log(`    -> GPS   : ${s.concession.nom} (${s.concession.latitude}, ${s.concession.longitude})`);
+    } else if (s.type === "boutons") {
+      console.log(`    -> BOUTONS : ${s.titres.join(" | ")}`);
+    } else if (s.type === "rappel") {
+      rappelDemande = true;
+      console.log(`    -> RAPPEL DEMANDE`);
     }
   }
   vus.add(r.etape);
@@ -56,7 +57,7 @@ const manquantes = ETAPES_ATTENDUES.filter((e) => !vus.has(e));
 const controles = [
   ["deux vehicules pousses", vehiculesPousses >= 2],
   ["concession poussee avec GPS", concessionPoussee],
-  ["retour menu principal", menuPousse],
+  ["rappel demande", rappelDemande],
   ["etapes du parcours atteintes", manquantes.length === 0],
 ];
 for (const [libelle, ok] of controles) {

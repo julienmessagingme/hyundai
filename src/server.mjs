@@ -6,12 +6,13 @@
 import http from "node:http";
 import { z } from "zod";
 import { env, exigerVariables } from "./env.mjs";
-import { traiterMessage, genererRecapitulatif, messageConfirmation, detecterEntree } from "./agent.mjs";
+import { traiterMessage, detecterEntree } from "./agent.mjs";
 import {
-  signatureValide, envoyerSortants, envoyerTexte, envoyerMenu, ecrireFiche, mbaActif,
+  signatureValide, envoyerSortants, envoyerTexte, envoyerMenu, mbaActif,
   BOUTON_SAV, envoyerFormulaireSav, formulaireSavDisponible,
 } from "./mba.mjs";
 import { traiterReponseSav } from "./sav.mjs";
+import { traiterReponseRdv, finaliserRappel } from "./rdv.mjs";
 import { purger, nombreSessions, sessionExistante, session } from "./parcours.mjs";
 
 exigerVariables(["MBA_WEBHOOK_SECRET", "AI_GATEWAY_API_KEY"]);
@@ -19,8 +20,6 @@ exigerVariables(["MBA_WEBHOOK_SECRET", "AI_GATEWAY_API_KEY"]);
 const PORT = Number(env.PORT || 8150);
 const HOST = env.HOST || "0.0.0.0";
 const SECRET = env.MBA_WEBHOOK_SECRET;
-// Champ de la fiche du contact où le récapitulatif d'un rendez-vous est écrit (clé du champ dans l'espace).
-const CHAMP_RECAP = env.MBA_CHAMP_RECAP || "recap_rdv";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -91,25 +90,6 @@ function journalEnvoi(contactId, resultats) {
   console.log(`[envoi] ${contactId} : ${ok}/${resultats.length} message(s)` + (echec ? ` | echec : ${echec.erreur}` : ""));
 }
 
-/**
- * Après confirmer_rdv : la confirmation au client, le récapitulatif sur sa fiche (le conseiller le
- * lit dans le mini-CRM), puis le retour au menu, EN DERNIER (tout ce qui partirait après
- * s'afficherait sous le menu).
- */
-async function finaliserRdv(contactId) {
-  const r = await genererRecapitulatif(contactId);
-  if (!r) return console.warn(`[rdv] ${contactId} : aucune conversation en cours`);
-  const confirmation = await envoyerTexte(contactId, messageConfirmation(r.session));
-  const fiche = await ecrireFiche(contactId, { [CHAMP_RECAP]: r.contenu });
-  await sleep(1500);
-  const menu = await envoyerMenu(contactId);
-  console.log(
-    `[rdv] ${contactId} nom="${r.session.nom_client}" date="${r.session.rdv_date}" ` +
-      `-> confirmation ${confirmation.ok ? "ok" : "ECHEC"}, fiche ${fiche.ok ? "ok" : "ECHEC : " + fiche.erreur}, ` +
-      `menu ${menu.ok ? "ok" : "ECHEC"}`
-  );
-}
-
 async function tour(contactId, message) {
   // Premier message d'un contact (ou après 6 h de silence), qui n'est pas un clic du menu : on lui
   // présente le menu, comme le faisait l'entrée du flow. Aucun appel au modèle.
@@ -136,9 +116,9 @@ async function tour(contactId, message) {
       (sortants.length ? ` +${sortants.length} sortant(s)` : "")
   );
 
-  const messages = [...(reponse ? [{ type: "texte", texte: reponse }] : []), ...sortants.filter((m) => m.type !== "rdv_confirme")];
+  const messages = [...(reponse ? [{ type: "texte", texte: reponse }] : []), ...sortants.filter((m) => m.type !== "rappel")];
   if (messages.length) journalEnvoi(contactId, await envoyerSortants(contactId, messages));
-  if (sortants.some((m) => m.type === "rdv_confirme")) await finaliserRdv(contactId);
+  if (sortants.some((m) => m.type === "rappel")) await finaliserRappel(contactId);
 }
 
 const serveur = http.createServer(async (req, res) => {
@@ -181,7 +161,10 @@ const serveur = http.createServer(async (req, res) => {
   // Un formulaire renvoyé : traité par le code, sans le modèle.
   if (d.form_response) {
     return enFile(contactId, async () => {
-      if (!(await traiterReponseSav(contactId, d.form_response))) {
+      const traite = d.form_response.formulaire === "rdv"
+        ? await traiterReponseRdv(contactId, d.form_response)
+        : await traiterReponseSav(contactId, d.form_response);
+      if (!traite) {
         await envoyerTexte(contactId, "Merci, c'est bien reçu.");
       }
     });

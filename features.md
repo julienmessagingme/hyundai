@@ -23,15 +23,18 @@ l'entretien à partir de là.
    drive.
 6. **Qualification.** Si le client accroche, le bot situe son projet dans le temps
    (imminent ou découverte à plus de six mois). C'est l'information qui vaut le lead.
-7. **Orientation.** Le bot demande le code postal, trouve la concession la plus
-   proche, envoie l'épingle GPS puis la description de la concession avec deux choix :
-   programmer un test drive, ou être rappelé.
-8. **Rendez-vous.** S'il veut un essai, le bot lui demande à quel nom l'enregistrer et
-   quel jour l'arrange, confirme la demande en nommant la concession, puis revient au
-   menu. Le récapitulatif de l'échange, prêt à transmettre au vendeur, s'écrit sur la
-   fiche du contact.
-9. **Sortie.** Si le client demande à être rappelé, le bot le remercie en nommant la
-   concession qui rappellera, puis le ramène au menu principal.
+7. **Le choix.** Deux boutons : « Un conseiller » ou « Réserver un essai ». Le client peut
+   aussi l'écrire en toutes lettres (« je veux être rappelé »).
+8. **Un conseiller.** Le bot demande le code postal, envoie l'épingle de la concession la
+   plus proche et confirme qu'un conseiller de cette concession le rappelle.
+9. **Un essai.** Après le code postal et l'épingle, le client reçoit un formulaire
+   WhatsApp déjà rempli : la concession, le véhicule vers lequel il penchait (modifiable
+   dans la liste de tous les modèles), un calendrier de demain à un mois sans les
+   dimanches. Il choisit le jour, l'heure, et donne son prénom et son nom. Le bot confirme
+   en reprenant le véhicule, le jour, l'heure et la concession.
+10. **Sortie.** Dans les deux cas, le récapitulatif de l'échange, prêt pour le vendeur,
+   s'écrit sur la fiche du contact, puis le menu revient. Les créneaux sont des souhaits :
+   la concession rappelle pour confirmer.
 
 Le parcours ne redémarre que sur un vrai clic de bouton. Une question qui contient le
 mot « LOA » au milieu d'une phrase ne remet pas la conversation à zéro.

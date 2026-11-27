@@ -13,9 +13,10 @@ export const ETAPES = {
   PROPOSITION: "proposition", // deux vehicules pousses, on argumente
   ESSAI: "essai", // on propose de decouvrir le vehicule / faire un test drive
   QUALIFICATION: "qualification", // horizon du projet : c'est ce qui fait la valeur du lead
+  CHOIX: "choix", // deux boutons : un conseiller, ou reserver un essai
   LOCALISATION: "localisation", // code postal puis concession la plus proche
-  RDV: "rdv", // prise de rendez-vous d'essai dans la conversation : nom et jour
-  TERMINE: "termine", // rappel demande, le lead est complet
+  RDV: "rdv", // formulaire de reservation d'essai envoye, en attente de son retour
+  TERMINE: "termine", // rappel demande ou essai reserve, le lead est complet
 };
 
 const TTL_MS = 6 * 60 * 60 * 1000; // une conversation abandonnee est oubliee au bout de 6 h
@@ -35,8 +36,11 @@ function neuve(typeEntree) {
     photos_envoyees: new Set(),
     interesse_essai: null,
     horizon_projet: null,
-    vehicule_essai: null, // celui retenu pour l'essai, choisi a l ouverture de la prise de rendez-vous
-    // Renseignes APRES coup, par confirmer_rdv.
+    vehicule_essai: null, // celui vers lequel il penche, pre-selectionne dans le formulaire d'essai
+    intention: null, // "conseiller" | "essai" : la suite choisie par le client
+    hors_zone: false, // aucune concession a moins de 150 km de son code postal
+    rappel_demande: false,
+    // Renseignes APRES coup, par le retour du formulaire de reservation.
     nom_client: null,
     rdv_date: null,
     rdv_creneau: null,
@@ -149,16 +153,19 @@ Les deux vehicules viennent d'etre envoyes avec leur photo et leur lien. Reponds
 Quand l'echange a produit assez d'elements, propose-lui de decouvrir le vehicule en vrai ou de faire un essai.`;
     case ETAPES.ESSAI:
       return `ETAPE : bascule vers l'essai.
-Propose clairement de venir decouvrir le vehicule ou d'organiser un essai. S'il accepte, appelle enregistrer_qualification apres lui avoir demande ou en est son projet. S'il refuse, continue a argumenter sans insister lourdement.`;
+Propose clairement de venir decouvrir le vehicule ou d'organiser un essai. S'il accepte, demande-lui ou en est son projet, puis appelle enregistrer_qualification. S'il refuse, continue a argumenter sans insister lourdement.`;
+    case ETAPES.CHOIX:
+      return `ETAPE : le client choisit entre un conseiller et un essai (deux boutons lui ont ete envoyes).
+S'il ecrit son choix au lieu de toucher un bouton, appelle orienter_vers_concession avec ce choix. Sinon reponds a ses questions.`;
     case ETAPES.QUALIFICATION:
       return `ETAPE : qualification. C'est l'information la plus importante de tout l'echange.
 Demande-lui, avec tact et en une seule phrase, ou en est son projet : est-ce qu'il compte changer de voiture prochainement, ou est-il plutot en train de se renseigner pour plus tard. Ne parle pas de "qualification" ni de delai en mois de facon administrative. Des qu'il repond, appelle enregistrer_qualification.`;
     case ETAPES.LOCALISATION:
       return `ETAPE : orientation vers une concession.
-Demande son code postal pour trouver la concession la plus proche. Des qu'il le donne, appelle localiser_concession. S'il refuse de le donner, n'insiste pas plus d'une fois.`;
+Demande son code postal pour trouver la concession la plus proche${s.intention === "essai" ? " ou il fera son essai" : s.intention === "conseiller" ? " qui le rappellera" : ""}. Des qu'il le donne, appelle localiser_concession. S'il refuse de le donner, n'insiste pas plus d'une fois.`;
     case ETAPES.RDV:
-      return `ETAPE : prise de rendez-vous pour essayer ${s.vehicule_essai || "le vehicule retenu"} chez ${s.concession?.nom || "la concession"}.
-Il te faut son nom et le jour qui l'arrange (et le moment de la journee s'il le precise). Demande ce qui manque, en une seule question. Des que tu as le nom ET le jour, appelle confirmer_rdv, sans rien ecrire d'autre.`;
+      return `ETAPE : le formulaire de reservation d'essai chez ${s.concession?.nom || "la concession"} lui a ete envoye.
+Ne lui demande ni son nom, ni une date : le formulaire s'en charge. S'il a du mal, dis-lui de toucher le bouton du formulaire juste au-dessus. S'il prefere finalement etre rappele, appelle orienter_vers_concession avec choix conseiller.`;
     case ETAPES.TERMINE:
       if (s.rdv_date || s.nom_client) {
         return `ETAPE : rendez-vous demande. ${s.nom_client ? s.nom_client + " a" : "Le client a"} demande un essai${
@@ -166,8 +173,8 @@ Il te faut son nom et le jour qui l'arrange (et le moment de la journee s'il le 
         }, pour essayer ${s.vehicule_essai || "le vehicule retenu"} chez ${s.concession?.nom || "la concession"}.
 C'est FAIT : ne redemande ni son nom, ni une date, ni son code postal, et ne repropose pas de prendre rendez-vous. Reponds a ses questions s'il en a, sinon confirme simplement que la concession le recontacte pour confirmer le creneau.`;
       }
-      return `ETAPE : parcours termine. La concession ${s.concession?.nom || ""} a ete communiquee.
-S'il demande a etre rappele, remercie-le chaleureusement en nommant la concession qui le rappellera, puis appelle retour_menu_principal. Sinon reponds simplement a ses questions.`;
+      return `ETAPE : parcours termine. ${s.rappel_demande ? `Un conseiller de ${s.concession?.nom || "Hyundai"} va le rappeler : c'est fait, ne le repropose pas.` : "La concession a ete communiquee."}
+Reponds simplement a ses questions. S'il veut repartir de zero, appelle retour_menu_principal.`;
     default:
       return "";
   }
