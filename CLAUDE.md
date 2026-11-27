@@ -11,7 +11,7 @@ Branché sur **messagingme-mba**, espace **MM Hyundai** (numéro +44 1259 797376
 ## Commandes
 
 ```bash
-npm run scrape:pages        # récupère les 17 pages modèles de hyundai.fr -> data/raw/
+npm run scrape:pages        # récupère les pages modèles de hyundai.fr -> data/raw/ (vider data/raw avant : un modèle retiré du site y resterait)
 npm run scrape:concessions  # 188 concessions + géocodage -> data/concessions.json
 npm run scrape:extract      # structure les caractéristiques via le LLM -> data/vehicules.json
 npm start                   # serveur webhook (port 8150)

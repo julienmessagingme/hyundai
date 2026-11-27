@@ -71,8 +71,8 @@ la concession.
 
 | Brique | Statut |
 |---|---|
-| Catalogue véhicules (17 modèles, specs, 56 Q/R officielles) | live |
-| Photos (129 extérieures, 102 d'habitacle) | live |
+| Catalogue véhicules (modèles de hyundai.fr, specs, Q/R officielles), rafraîchi le 2026-11-27 | live |
+| Photos extérieures et d'habitacle | live |
 | Finitions et leurs équipements | live, couverture partielle |
 | Référentiel concessions (188 points, GPS, code postal) | live |
 | Parcours conversationnel complet jusqu'au lead | live |

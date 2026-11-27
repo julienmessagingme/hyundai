@@ -22,9 +22,9 @@ LLM avec tool calling, puis envoi de chaque message par l'API publique.
 
 ### Pourquoi pas de base de données
 
-17 véhicules et 188 concessions. Le catalogue condensé tient dans le prompt système
+Moins de vingt véhicules et 188 concessions. Le catalogue condensé tient dans le prompt système
 (~2500 tokens, mis en cache implicite), donc le modèle voit tout le catalogue à chaque
-tour. C'est plus fiable qu'une recherche vectorielle sur 17 items et cela supprime une
+tour. C'est plus fiable qu'une recherche vectorielle sur si peu d'items et cela supprime une
 infrastructure entière. Les leads partent en JSONL append-only.
 
 ## API messagingme-mba
@@ -76,7 +76,7 @@ postal.
 haversine sur les 188 points, tri croissant. Au delà de `DISTANCE_MAX_KM` (150), la
 réponse porte `trop_loin: true` et aucune concession n'est proposée.
 
-### `data/raw/*.json` (non versionné, 17 fiches)
+### `data/raw/*.json` (non versionné, une fiche par modèle du site)
 
 Construit par `scrape/fetch-pages.mjs`. Pour chaque modèle : JSON-LD `Product` (nom,
 description officielle, prix, image principale), `FAQPage` (jusqu'à 8 questions
@@ -94,9 +94,13 @@ Deux pièges rencontrés et traités :
   la rotation 360, inutiles sur WhatsApp. Le filtre par nom commercial les écarte, ce
   qui est le comportement voulu.
 
-15 modèles sur 17 ont une image principale servie par le CDN. Les 2 sans
-(`kona-nouvelle-generation`, page teaser, et `ultime-edition`, série spéciale) ont une
-galerie exploitable en repli.
+Un modèle sans image principale dans son JSON-LD prend la première vue extérieure de sa
+galerie (`extract.mjs`).
+
+**Rafraîchir le catalogue** : vider `data/raw`, puis `scrape:pages`, `scrape:extract` et
+`scrape/completer.mjs`. L'extraction varie d'une passe à l'autre : comparer l'ancien et le
+nouveau `vehicules.json` champ par champ, et ne remettre une valeur perdue que si la page
+actuelle la porte encore.
 
 ## Déploiement
 

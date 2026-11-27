@@ -1,7 +1,7 @@
 {
-  "genere_le": "2026-08-21T22:30:33.184Z",
-  "modele_extraction": "google/gemini-3-flash",
-  "total": 17,
+  "genere_le": "2026-11-27T16:05:09.861Z",
+  "modele_extraction": "google/gemini-3.1-flash-lite",
+  "total": 16,
   "vehicules": [
     {
       "slug": "i20",
@@ -41,13 +41,147 @@
       "offre_loa": null,
       "points_forts": [
         "Double écran numérique de 10,25 pouces",
-        "Technologies de sécurité SmartSense avec régulateur adaptatif",
-        "Motorisation hybride légère pour une consommation optimisée",
+        "Système audio premium Bose à 7 haut-parleurs",
+        "Technologies d'aide à la conduite SmartSense",
         "Garantie 5 ans kilométrage illimité"
       ],
-      "profil_ideal": "Conducteurs urbains et périurbains recherchant une voiture compacte dotée d'équipements technologiques modernes et d'aides à la conduite avancées.",
-      "a_eviter_si": "Vous recherchez un véhicule 100 % électrique ou si vous avez besoin d'un volume de chargement important pour un usage familial.",
+      "profil_ideal": "Convient aux citadins recherchant un véhicule compact, connecté et doté d'aides à la conduite modernes pour faciliter les trajets quotidiens.",
+      "a_eviter_si": "À éviter si vous avez besoin d'un grand volume de chargement ou d'une motorisation puissante pour de longs trajets autoroutiers fréquents.",
       "motorisation": "essence",
+      "finitions": [
+        {
+          "nom": "Initia",
+          "apports": "Finition d'entrée de gamme incluant la caméra de recul, la climatisation manuelle et l'écran tactile 10,25 pouces avec navigation.",
+          "prix": null
+        },
+        {
+          "nom": "Intuitive",
+          "apports": "Ajoute des jantes alliage 16 pouces, des compteurs numériques 10,25 pouces, un accoudoir central coulissant et des feux de jour à LED.",
+          "prix": null
+        },
+        {
+          "nom": "Creative",
+          "apports": "Ajoute la climatisation automatique, des feux avant bi-LED, des jantes alliage 17 pouces et des rétroviseurs rabattables électriquement.",
+          "prix": null
+        },
+        {
+          "nom": "Executive",
+          "apports": "Ajoute le système audio Bose, le régulateur de vitesse adaptatif, l'aide au stationnement avant et la surveillance active des angles morts.",
+          "prix": null
+        }
+      ],
+      "conseillable": true
+    },
+    {
+      "slug": "inster-electric",
+      "nom": "INSTER",
+      "url": "https://www.hyundai.com/fr/fr/modeles/inster-electric.html",
+      "description": "Are you in ?* Découvrez Hyundai INSTER, la petite voiture électrique dynamique qui redéfinit les normes en matière de style, d'espace et d'équipements vis-à-vis des modèles de sa catégorie.",
+      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_MY25_2024",
+      "photos_exterieur": [
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Hero_Thumbnail",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/241203_HY_INSTER_Base_KV_Exterior_Editorial_03_eciRGBv2-1",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Flexibility_Thumbnail",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_2024_Trims_TOP_4x3",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_2024_Trims_L_4x3",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Cross_2026_4x3",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/meetdeal-inster-leasing",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Cross_Exterior_Top_Front_3x4"
+      ],
+      "photos_interieur": [
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/2025_Backseatdriver_Hyundai_Inster_30s_FULL_16x9_titled_TVC_thumbnail",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_2024_Interior_Editorial_03",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Cross_Interior_Cockpit_Talent_3x4",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Interior_250121_HY_INSTER_Base_KV_Interior_Editorial_04",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Evo_Tactical_Interior-V2L_300dpi_high",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Interior_Wireless-Charging_4x3",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_2024_Interior_Touchscreen_Detail",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Fold_flat_seats_cargo_capacity_Thumbnail"
+      ],
+      "videos": [
+        "https://dmassets.hyundai.com/is/image/&#34;,&#34;config&#34;:&#34;Scene7SharedAssets/Universal_HTML5_Video&#34;,&#34;contenturl&#34;:&#34;https://dmassets.hyundai.com/skins/&#34;,&#34;videoserverurl&#34;:&#34;https://dmassets.hyundai.com/is/content/&#34;,&#34;autoplay&#34;:&#34;1&#34;,&#34;loop&#34;:&#34;1&#34;,&#34;mutevolume&#34;:&#34;1&#34;,&#34;singleclick&#34;:&#34;none&#34;,&#34;posterimage&#34;:&#34;https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Range_Counter_Thumbnail_Animation.mp4",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Range_Counter_Thumbnail_Animation.mp4"
+      ],
+      "faq": [
+        {
+          "question": "Qu'est-ce que Hyundai INSTER ?",
+          "reponse": "INSTER est un petit SUV 100 % électrique du segment A. Modèle électrique le plus compact de Hyundai, il associe l'esprit robuste d'un SUV à l'agilité d'une citadine."
+        },
+        {
+          "question": "Quelle est l'autonomie de INSTER ?",
+          "reponse": "Équipé de la batterie de 49 kWh, INSTER offre une autonomie de référence sur le segment, allant jusqu'à 370 km en cycle combiné WLTP."
+        },
+        {
+          "question": "INSTER est-il adapté à la ville ?",
+          "reponse": "Absolument. Idéal pour la ville, INSTER est maniable et facile à garer, tout en offrant jusqu'à 370 km d'autonomie et une recharge rapide. Grâce à son plancher plat, sa banquette modulable et son pavillon haut, il propose un espace intérieur exceptionnel pour un véhicule du segment A."
+        },
+        {
+          "question": "Combien de places offre INSTER ?",
+          "reponse": "INSTER est un véhicule 4 places doté d'appuie-têtes réglables et d'un siège conducteur ajustable en hauteur. Pour une modularité maximale, les 4 sièges peuvent se rabattre entièrement à plat, idéal pour charger des objets encombrants ou profiter d'un moment de détente."
+        },
+        {
+          "question": "INSTER a-t-il remporté des prix ?",
+          "reponse": "Oui, INSTER a décroché plusieurs distinctions prestigieuses en Europe :\r\n\r\nSupermini de l'année 2026 par TopGear.com\r\nVolant d'Or 2025 (Golden Steering Wheel) dans la catégorie « Meilleure voiture à moins de 25 000 € »\r\nVoiture Électrique Mondiale de l'Année 2025 (World Electric Car of the Year)"
+        },
+        {
+          "question": "Quelle différence entre INSTER et INSTER Cross ?",
+          "reponse": "INSTER Cross est la déclinaison baroudeuse de INSTER. \r\n \r\n Alors que INSTER apporte une touche SUV affirmée à la ville avec ses passages de roues sculptés et sa signature lumineuse à pixels paramétriques, INSTER Cross est taillé pour l'aventure.\r\n \r\n Il se distingue par des jantes alliage 17&quot; exclusives, des protections de carrosserie noires renforcées, des boucliers spécifiques, un sabot de protection robuste et la teinte inédite Amazonas Green Matte."
+        },
+        {
+          "question": "Quel est le temps de recharge de INSTER ?",
+          "reponse": "Sur une station de recharge rapide en courant continu (DC) d'une puissance minimale de 120 kW, INSTER se recharge de 10 à 80 % en 30 minutes environ."
+        },
+        {
+          "question": "Quelle est la batterie de INSTER ?",
+          "reponse": "INSTER est proposé avec deux capacités de batterie au choix : 42 kWh et 49 kWh, cette dernière offrant jusqu'à 370 km d'autonomie (WLTP)."
+        },
+        {
+          "question": "Fiche technique - INSTER",
+          "reponse": "Fiche technique - INSTER"
+        }
+      ],
+      "categorie": "SUV urbain",
+      "places": 4,
+      "prix_a_partir_de": 25350,
+      "autonomie_km": 370,
+      "batterie_kwh": 49,
+      "puissance_ch": null,
+      "coffre_l": 238,
+      "recharge_10_80_min": 30,
+      "longueur_mm": null,
+      "offre_loa": "a partir de 149 EUR/mois en LLD sur 37 mois et 30 000 km",
+      "points_forts": [
+        "Autonomie jusqu'à 370 km WLTP",
+        "Recharge 10-80% en 30 minutes",
+        "Modularité exceptionnelle avec sièges rabattables à plat",
+        "Banquette arrière coulissante sur 16 cm",
+        "Gabarit ultra-compact idéal pour le stationnement urbain"
+      ],
+      "profil_ideal": "Ce véhicule convient parfaitement aux citadins recherchant une voiture électrique agile, facile à garer et modulable pour transporter des objets encombrants malgré sa petite taille.",
+      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous avez besoin de transporter plus de 4 passagers ou si vous effectuez très régulièrement de longs trajets autoroutiers.",
+      "motorisation": "100% electrique",
+      "finitions": [
+        {
+          "nom": "INSTER",
+          "apports": "Finition d'entrée de gamme incluant l'aide au stationnement arrière, la caméra de recul, la climatisation automatique et le système de navigation.",
+          "prix": 25350
+        },
+        {
+          "nom": "Intuitive",
+          "apports": "Ajoute l'accoudoir central avant, l'aide au stationnement avant, le chargeur sans fil, les feux arrière à LED, les jantes alliage 15 pouces et les sièges arrière coulissants.",
+          "prix": null
+        },
+        {
+          "nom": "Creative",
+          "apports": "Ajoute l'éclairage d'ambiance LED, les feux avant bi-LED, les jantes alliage 17 pouces, les vitres séquentielles et le volant avec indicateurs lumineux.",
+          "prix": null
+        },
+        {
+          "nom": "INSTER Cross",
+          "apports": "Ajoute le pack design spécifique, la batterie grande autonomie 49 kWh, les feux avant LED vectoriels, les jantes alliage 17 pouces et les barres de toit.",
+          "prix": null
+        }
+      ],
       "conseillable": true
     },
     {
@@ -80,7 +214,7 @@
       "faq": [],
       "categorie": "SUV urbain",
       "places": 5,
-      "prix_a_partir_de": 23900,
+      "prix_a_partir_de": 27300,
       "autonomie_km": null,
       "batterie_kwh": null,
       "puissance_ch": null,
@@ -89,114 +223,140 @@
       "longueur_mm": null,
       "offre_loa": null,
       "points_forts": [
-        "Double écran de 10,25 pouces (compteurs numériques et tactile central)",
-        "Garde au toit généreuse de 993 mm à l'avant et 977 mm à l'arrière",
-        "Pack sécurité Smart Sense incluant le freinage d'urgence et le suivi de voie"
+        "Connectivité avancée avec double écran 10,25 pouces",
+        "Large éventail d'aides à la conduite Hyundai Smart Sense",
+        "Habitacle spacieux avec rangements astucieux",
+        "Système audio premium BOSE disponible",
+        "Garantie 5 ans kilométrage illimité"
       ],
-      "profil_ideal": "Conducteurs urbains recherchant un véhicule compact et facile à manœuvrer sans compromis sur les technologies de connectivité et la sécurité.",
-      "a_eviter_si": null,
+      "profil_ideal": "Ce véhicule convient parfaitement aux citadins recherchant un SUV compact, technologique et pratique pour leurs trajets quotidiens.",
+      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous avez besoin d'une motorisation électrique ou d'un volume de coffre très important pour de longs voyages en famille.",
       "motorisation": "essence",
       "finitions": [
         {
           "nom": "Initia",
-          "apports": "Finition d'entrée de gamme incluant un écran tactile 10,25'', la navigation Europe et une caméra de recul.",
-          "prix": 25350
+          "apports": "Finition d'entrée de gamme incluant la caméra de recul, la climatisation manuelle et l'écran tactile 10,25 pouces.",
+          "prix": null
         },
         {
           "nom": "Intuitive",
-          "apports": "Elle ajoute des compteurs numériques 10,25'', des jantes alliage 16'' et des rétroviseurs rabattables électriquement.",
+          "apports": "Ajoute l'accoudoir central coulissant, les compteurs numériques 10,25 pouces, les feux de jour à LED et les jantes alliage 16 pouces.",
           "prix": null
         },
         {
           "nom": "Creative",
-          "apports": "Elle intègre l'accès mains-libres, la climatisation automatique, des feux avant bi-LED et des jantes alliage 17''.",
+          "apports": "Ajoute la climatisation automatique, l'éclairage additionnel en virage, les feux avant bi-LED et les jantes alliage 17 pouces.",
+          "prix": null
+        },
+        {
+          "nom": "Executive",
+          "apports": "Ajoute l'aide au stationnement avant, le régulateur de vitesse adaptatif, la surveillance des angles morts et le système audio Bose.",
           "prix": null
         }
       ],
       "conseillable": true
     },
     {
-      "slug": "inster-electric",
-      "nom": "INSTER",
-      "url": "https://www.hyundai.com/fr/fr/modeles/inster-electric.html",
-      "description": "Prêt à découvrir Nouveau Hyundai INSTER ? Ce SUV 100% électrique redéfinit style, habitabilité et prestations avec dynamisme sur son segment.",
-      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_MY25_2024",
+      "slug": "ioniq3",
+      "nom": "IONIQ 3",
+      "url": "https://www.hyundai.com/fr/fr/modeles/ioniq3.html",
+      "description": "Découvrez Hyundai IONIQ 3 100 % électrique. Alliance parfaite entre design, espace à bord et autonomie exceptionnelle jusqu’à 497 km.",
+      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Clearcut-2",
       "photos_exterieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/INSTER-leasing-autoplus",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/HYUNDAI_INSTER_JAN26_14-6_169_mixV1_TVC_LOM1",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Evo_Tactical_Exterior-compact-eSUV_300dpi_high",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Evo_Tactical_Cargo-space_300dpi_high",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Exterior_2024_Technical_Data_Mobile_16x9",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Evo_Tactical_Fast-charging_Animation_Thumbnail",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Evo_Tactical_Fast-charging_Animation-1",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Evo_Tactical_BS_front-static_300dpi_high"
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Fallback_01",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_M35_CHARGE_STATION_sRGB",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_N-Line_Charging_EV-EcoSystem-Thumbnail",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Battery-Icon-2",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Exterior_Front_Driving_16x9",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Prime_Open-Trunk-Rear",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_N-Line_Memory-Reverse-Assist_ADAS-Thumbnail",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ3_030_060_COMP_05_10K_sRGB_4x3"
       ],
       "photos_interieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Evo_Backseatdriver_30s_ProRes_16x9_clean_TVC_Thumbnail",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_2024_Interior_KV_Revealing_04",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_Cross_2024_interior",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTEROID_Interior_No-1",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_2024_Interior_KV_Revealing_12",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_2024_Interior_SHOT30_Paddle_Shifters",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_2024_Interior_SHOT17_Steering_Wheel_Straight_Angle",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_INSTER_2024_Interior_SHOT22_Digital_Cluster_Type1"
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Interior_Centre-Console_16_Interior-Chess",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Interior_5-Rear-Seats",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Interior_Animation_Thumbnail_3x4",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_M18_INTERIOR_IN_SCREEN_PLEOS_sRGB",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Interior_PLEOS-App-Market-04",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Interior_Trunk_Megabox_Lifestyle_4x3",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Interior_Front_Storage_4x3",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_M17_INTERIOR_DINNER_INSIDE_sRGB_Hero"
       ],
-      "videos": [
-        "https://www.hyundai.com/content/dam/hyundai/sites/fr/pip/inster/2026/03-mars/HYUNDAI_INSTER_JAN26_14-6_169_mixV1_TVC_LOM1.mp4"
-      ],
+      "videos": [],
       "faq": [
         {
-          "question": "Qu'est-ce que Hyundai INSTER ?",
-          "reponse": "Hyundai INSTER est un SUV citadin 100 % électrique, idéal pour la ville. Appartenant au segment A, il s'agit du plus petit véhicule électrique de Hyundai, alliant la robustesse d'un SUV à la compacité d'une citadine."
+          "question": "Qu’est-ce que Hyundai IONIQ 3 ?",
+          "reponse": "Hyundai IONIQ 3 est une citadine électrique qui associe un design audacieux à un intérieur spacieux et confortable ainsi qu’à des technologies faciles d’utilisation."
         },
         {
-          "question": "Quelle est l'autonomie de Hyundai INSTER ?",
-          "reponse": "Avec la batterie 49 kWh disponible en option, INSTER offre une autonomie de pointe dans sa catégorie, jusqu'à 370 km selon le cycle WLTP."
+          "question": "En quoi Hyundai IONIQ 3 contribue-t-elle à la mobilité électrique en Europe ?",
+          "reponse": "Conçue en Europe et produite dans l’usine Hyundai d’İzmit en Turquie, IONIQ 3 illustre l’engagement de Hyundai Motor Europe en faveur d’un développement et d’une production locaux. Avec sa motorisation électrique efficiente développant jusqu’à 107,8 kW (147 ch), 250 Nm de couple et une vitesse maximale de 170 km/h, IONIQ 3 a été pensée pour s'adapter parfaitement aux modes de vie européens."
         },
         {
-          "question": "Est-ce que INSTER est une citadine ?",
-          "reponse": "Absolument, INSTER est idéal pour la vie citadine : facile à garer et très maniable, il offre jusqu’à 370 km d’autonomie et une recharge rapide. Grâce à son plancher plat, ses sièges arrière ultra-modulables et sa silhouette de SUV surélevée, INSTER offre un espace intérieur étonnamment généreux pour une citadine segment A."
+          "question": "Comment IONIQ 3 rend-elle la technologie électrique intuitive et facile d’utilisation ?",
+          "reponse": "À bord de IONIQ 3, la technologie simplifie la conduite au quotidien. La clé numérique Hyundai Digital Key 2 permet un accès sans clé via smartphone ou montre connectée, tandis que la fonction Plug &amp; Charge, le planificateur d’itinéraires EV et la recharge bidirectionnelle V2L facilitent chaque trajet. En recharge rapide DC, 29 minutes suffisent pour passer de 10 à 80 % dans des conditions optimales, complétées par une capacité de charge AC allant jusqu’à 22 kW."
         },
         {
-          "question": "Combien de places possède Hyundai INSTER ?",
-          "reponse": "Hyundai INSTER est un monospace disponible en configurations 4 et 5 places. Il est équipé d'appuie-tête réglables et d'un réglage manuel de la hauteur du siège conducteur. Les sièges de INSTER se rabattent complètement pour faciliter le chargement d'objets encombrants ou tout simplement pour se détendre."
+          "question": "Que désigne Hyundai Pleos Connect ?",
+          "reponse": "Pleos Connect est un système d'infodivertissement de nouvelle génération pour les véhicules Hyundai basé sur le système d’exploitation Android Automotive, doté de fonctions exclusives, personnalisables et conviviales. Hyundai IONIQ 3 est le premier modèle européen de Hyundai à bénéficier de ce système."
         },
         {
-          "question": "Hyundai INSTER a-t-il remporté des prix ?",
-          "reponse": "Oui, INSTER a reçu plusieurs prix prestigieux en Europe. En voici quelques exemples :\r\n\r\nLa citadine de l'année 2026 selon TopGear.com\r\nGolden Steering Wheel 2025 as the best car under €25,000\r\nWorld Electric Car of the Year 2025"
+          "question": "Quelles sont les principales fonctions du système d’infodivertissement Hyundai Pleos Connect ?",
+          "reponse": "Les principaux points forts du système d’infodivertissement Hyundai Pleos Connect sont les suivants :\r\n\r\nApplications pré-installées permettant d'accéder aux contenus multimédias, à la navigation, à la connexion téléphonique, à Apple CarPlay et Android Auto, et bien plus encore.\r\nBoutique d’applications Pleos Connect : Une boutique d’applications permettant aux développeurs tiers de proposer des applications à même de répondre à l’évolution des besoins et des attentes des clients.\r\nReconnaissance vocale optimisée par l’IA"
         },
         {
-          "question": "Quelle est la différence entre INSTER et INSTER Cross ?",
-          "reponse": "INSTER Cross est une version plus aventurière de la citadine INSTER.\r\nINSTER transpose l’esprit d’un SUV dans une citadine électrique compacte. Ses passages de roues et leurs protections distinctives lui confèrent une allure affirmée, tandis que ses feux arrière à LED paramétriques lui donnent un aspect futuriste.\r\nINSTER Cross est conçu pour l’aventure, avec ses pare-chocs spécialement conçus et une plaque de protection robuste."
+          "question": "En quoi IONIQ 3 répond-elle aux besoins des clients européens ?",
+          "reponse": "IONIQ 3 a été conçu pour répondre aux attentes des conducteurs au quotidien, des jeunes familles et des utilisateurs en quête d'innovation, attachés autant à la fonctionnalité qu'au style. Basé sur la plateforme K3 de Hyundai Motor Group avec une architecture 400 V, ce modèle associe efficience, autonomie et rapidité de recharge pour un confort d'utilisation idéal. Deux options de batterie sont proposées : une version standard et une version longue autonomie qui revendiquent une autonomie WLTP prévisionnelle supérieure à 344 km pour la première et à 497 km pour la seconde, offrant ainsi la possibilité aux clients d’opter pour la configuration la mieux adaptée à leur style de vie."
         },
         {
-          "question": "À quelle vitesse se recharge Hyundai INSTER sur une borne de recharge ?",
-          "reponse": "INSTER peut se recharger de 10 à 80 % en 30 minutes en utilisant une borne de recharge CC haute puissance d'une puissance minimale de 120 kW."
+          "question": "Comment IONIQ 3 réussit-elle à concilier un intérieur spacieux et confortable avec des dimensions compactes ?",
+          "reponse": "Malgré des dimensions extérieures compactes, IONIQ 3 propose un habitacle spacieux et modulable, pensé autour du confort des passagers. Conçu selon l'approche « Espace aménagé », l'intérieur dispose ses éléments comme du mobilier pour créer un cadre de vie chaleureux et intuitif. L'empattement long et le plancher plat dégagent un espace généreux aux jambes et à la tête, tandis que le vaste coffre renforce la praticité au quotidien."
         },
         {
-          "question": "Quelle est la capacité de la batterie de Hyundai INSTER ?",
-          "reponse": "Hyundai INSTER est disponible avec deux batteries au choix : une version de 42 kWh et une version de 49 kWh offrant une autonomie de pointe allant jusqu'à 370 km."
+          "question": "Qu’est-ce que Hyundai IONIQ ?",
+          "reponse": "Conçue pour réinventer votre quotidien, la gamme 100 % électrique Hyundai IONIQ incarne une vision avancée de la mobilité électrique. Découvrez notre ligne récompensée à l'échelle mondiale : du profil novateur de IONIQ 3 au grand SUV 7 places IONIQ 9, sans oublier IONIQ 5, ainsi que les déclinaisons hautes performances IONIQ 5 N et IONIQ 6 N."
+        },
+        {
+          "question": "Quelles sont les dimensions de Hyundai IONIQ 3 ?",
+          "reponse": "Hyundai IONIQ 3 affiche une longueur de 4 155 mm (4 170 mm pour la version N Line), une largeur de 1 800 mm et une hauteur de 1 505 mm pour un empattement de 2 680 mm, alliant ainsi compacité et habitabilité."
+        },
+        {
+          "question": "Fiche technique - IONIQ 3",
+          "reponse": "Fiche technique - IONIQ 3"
         }
       ],
-      "categorie": "SUV urbain",
+      "categorie": "citadine",
       "places": 5,
-      "prix_a_partir_de": 25350,
-      "autonomie_km": 370,
-      "batterie_kwh": 49,
-      "puissance_ch": 115,
-      "coffre_l": 238,
-      "recharge_10_80_min": 30,
-      "longueur_mm": 3825,
-      "offre_loa": "à partir de 139€ /mois en LLD sur 37 mois et 45 000 km avec un 1er loyer de 0€ (aide location sociale de 6 500€ déduite)",
+      "prix_a_partir_de": 29995,
+      "autonomie_km": 497,
+      "batterie_kwh": 61,
+      "puissance_ch": 147,
+      "coffre_l": 441,
+      "recharge_10_80_min": 29,
+      "longueur_mm": 4170,
+      "offre_loa": "a partir de 199 EUR/mois en LLD sur 37 mois et 30 000 km",
       "points_forts": [
-        "Autonomie jusqu'à 370 km WLTP",
-        "Sièges arrière coulissants sur 16 cm",
-        "Tous les sièges rabattables à plat",
-        "Recharge rapide récupérant 259 km en 30 min"
+        "Autonomie maximale de 497 km",
+        "Recharge rapide 10-80% en 29 minutes",
+        "Volume de coffre généreux de 441 L",
+        "Technologie V2L (3,6 kW) pour alimenter des appareils",
+        "Système d'infodivertissement Pleos Connect avec IA"
       ],
-      "profil_ideal": "Citadins recherchant un véhicule électrique compact et très maniable pour le stationnement, tout en bénéficiant d'une modularité intérieure flexible pour le quotidien.",
-      "a_eviter_si": "Ce véhicule n'est pas recommandé pour les utilisateurs effectuant principalement de longs trajets autoroutiers ou ayant besoin d'un coffre volumineux sans avancer les sièges arrière.",
+      "profil_ideal": "Ce véhicule convient parfaitement aux citadins et jeunes familles recherchant une voiture électrique compacte, technologique et modulable pour le quotidien.",
+      "a_eviter_si": "Ce véhicule n'est pas le choix idéal si vous avez besoin d'un grand SUV pour transporter plus de 5 personnes ou si vous effectuez très régulièrement de très longs trajets autoroutiers nécessitant une puissance supérieure.",
       "motorisation": "100% electrique",
+      "finitions": [
+        {
+          "nom": "Select",
+          "apports": "Finition d'entrée de gamme du modèle.",
+          "prix": 29995
+        },
+        {
+          "nom": "N Line Evo",
+          "apports": "Version haut de gamme axée sur le design et la performance.",
+          "prix": null
+        }
+      ],
       "conseillable": true
     },
     {
@@ -239,7 +399,7 @@
       ],
       "categorie": "SUV urbain",
       "places": 5,
-      "prix_a_partir_de": 35150,
+      "prix_a_partir_de": 35400,
       "autonomie_km": null,
       "batterie_kwh": null,
       "puissance_ch": 129,
@@ -248,29 +408,34 @@
       "longueur_mm": null,
       "offre_loa": null,
       "points_forts": [
-        "Double écran de 12,3 pouces avec interface digitale moderne",
-        "Jusqu'à 25 % d'économie de carburant par rapport à un thermique",
-        "Clé numérique compatible smartphone et montre connectée",
-        "Mises à jour logicielles et cartographiques à distance (OTA)",
-        "Garantie 5 ans kilométrage illimité et batterie garantie 8 ans"
+        "Consommation réduite grâce à l'hybridation automatique",
+        "Système de navigation connecté avec mises à jour OTA",
+        "Technologie Hyundai SmartSense incluant caméra 360°",
+        "Habitabilité arrière améliorée",
+        "Garantie 5 ans kilométrage illimité"
       ],
-      "profil_ideal": "Ce véhicule convient parfaitement aux conducteurs urbains qui souhaitent réduire leur consommation et leurs émissions sans avoir à gérer la contrainte de la recharge électrique.",
-      "a_eviter_si": null,
+      "profil_ideal": "Ce véhicule convient parfaitement aux citadins et aux familles cherchant un SUV polyvalent, économique en carburant et facile à utiliser sans contrainte de recharge externe.",
+      "a_eviter_si": "Ce modèle n'est pas le bon choix si vous recherchez une autonomie 100% électrique pour vos trajets quotidiens ou si vous avez besoin d'un volume de chargement très important.",
       "motorisation": "hybride",
       "finitions": [
         {
           "nom": "Intuitive",
-          "apports": "Elle dispose de la navigation sur écran tactile 12,3 pouces, de la caméra de recul, de la climatisation automatique bi-zone et de l'accès mains-libres.",
+          "apports": "Finition d'entrée de gamme incluant la caméra de recul, la climatisation automatique bi-zone, la compatibilité Apple CarPlay et Android Auto, le freinage d'urgence autonome et le système de navigation 12,3 pouces.",
           "prix": null
         },
         {
           "nom": "Creative",
-          "apports": "Elle ajoute le chargeur sans fil, l'éclairage d'ambiance à LED, les sièges et le volant chauffants ainsi que la surveillance active des angles morts.",
+          "apports": "Ajoute le chargeur sans fil, l'éclairage d'ambiance LED, les sièges avant et volant chauffants, la surveillance active des angles morts et les vitres arrière surteintées.",
           "prix": null
         },
         {
           "nom": "N Line",
-          "apports": "Elle se distingue par des boucliers et jantes spécifiques N Line, un ciel de toit noir et une atmosphère intérieure avec surpiqûres rouges.",
+          "apports": "Ajoute des éléments de design sportifs (boucliers et jantes spécifiques), un ciel de toit noir et une atmosphère intérieure avec surpiqûres rouges.",
+          "prix": null
+        },
+        {
+          "nom": "Executive",
+          "apports": "Ajoute l'affichage caméra des angles morts, la caméra 360°, le hayon mains-libres, la sellerie cuir, les sièges avant ventilés et le système audio premium Bose.",
           "prix": null
         }
       ],
@@ -284,7 +449,6 @@
       "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_KONA_Electric_MY25_2024",
       "photos_exterieur": [
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/KONA_electric",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/KONA-Electric-Intuitive-Green-leasing-ev",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_KONA-Electric-N-Line_Exterior_Front_Left_Compositing",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_KONA_Electric_MY25_2024",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_KONA_EV_Animation_Walkthrough_MY24_16x9_2",
@@ -319,26 +483,52 @@
           "reponse": "Oui, il est tout à fait possible et même recommandé d'installer une borne de recharge à domicile pour votre SUV électrique :\r\n \r\n- Une borne domestique permet de recharger votre véhicule plus rapidement qu'une simple prise domestique, offrant plus de flexibilité et de confort au quotidien.\r\n \r\n- La plupart des SUV électriques sont compatibles avec des bornes de recharge domestiques d'une puissance de 7 à 22 kW, permettant une recharge complète en quelques heures.\r\n \r\n- L'installation d'une borne à domicile nécessite généralement l'intervention d'un électricien qualifié pour s'assurer de la compatibilité de votre installation électrique.\r\n \r\n- Des aides financières peuvent être disponibles pour l'installation d'une borne de recharge à domicile, il est conseillé de se renseigner auprès des autorités locales ou des distributeurs automobiles.\r\n \r\n- Si l'installation d'une borne à domicile n'est pas possible, de nombreuses solutions de recharge publiques existent, notamment sur les lieux de travail, dans les parkings publics ou les centres commerciaux."
         }
       ],
-      "categorie": "SUV urbain",
+      "categorie": "SUV compact",
       "places": 5,
-      "prix_a_partir_de": 36850,
+      "prix_a_partir_de": 37050,
       "autonomie_km": 514,
       "batterie_kwh": 65,
       "puissance_ch": 217,
       "coffre_l": 466,
       "recharge_10_80_min": 41,
       "longueur_mm": null,
-      "offre_loa": "à partir de 189€ /mois en LLD sur 37 mois et 45 000 km maximum, sans apport après déduction de l'aide location sociale de 9 000€",
+      "offre_loa": null,
       "points_forts": [
-        "Autonomie WLTP maximale de 514 km",
-        "Volume de coffre de 466 litres",
-        "Assistance à la conduite sur autoroute de niveau 2",
-        "Garantie batterie de 8 ans ou 160 000 km",
-        "Planificateur de trajets et mises à jour à distance"
+        "Autonomie maximale de 514 km WLTP",
+        "Volume de coffre généreux de 466 litres",
+        "Technologie d'assistance à la conduite sur autoroute de niveau 2",
+        "Garantie batterie 8 ans / 160 000 km"
       ],
-      "profil_ideal": "Ce véhicule convient parfaitement aux conducteurs urbains et périurbains recherchant un SUV électrique polyvalent, technologique et éligible au dispositif de leasing social.",
-      "a_eviter_si": "Ce véhicule n'est pas le meilleur choix si vous recherchez les vitesses de recharge ultra-rapides du segment supérieur (technologie 800V) pour des arrêts autoroutiers de moins de 20 minutes.",
+      "profil_ideal": "Ce véhicule convient aux familles ou aux conducteurs recherchant un SUV polyvalent et spacieux pour un usage quotidien avec une autonomie confortable.",
+      "a_eviter_si": "Ce véhicule n'est pas le choix optimal si vous recherchez une recharge ultra-rapide, car son temps de 41 minutes est supérieur à celui d'autres modèles de la gamme Hyundai.",
       "motorisation": "100% electrique",
+      "finitions": [
+        {
+          "nom": "Intuitive",
+          "apports": "Finition d'entrée de gamme incluant la caméra de recul, la climatisation automatique bi-zone, la compatibilité smartphone et le système de navigation 12,3 pouces.",
+          "prix": null
+        },
+        {
+          "nom": "Creative",
+          "apports": "Ajoute le chargeur sans fil, l'éclairage d'ambiance, les feux Seamless Horizon, les sièges et volant chauffants ainsi que les vitres arrière surteintées.",
+          "prix": null
+        },
+        {
+          "nom": "N Line",
+          "apports": "Apporte un design extérieur spécifique avec boucliers et jantes dédiés, un ciel de toit noir et une atmosphère intérieure avec surpiqûres rouges.",
+          "prix": null
+        },
+        {
+          "nom": "Premium",
+          "apports": "Ajoute l'affichage tête-haute, la caméra 360°, l'affichage des angles morts, les sièges avant électriques et les sièges arrière chauffants.",
+          "prix": null
+        },
+        {
+          "nom": "Executive",
+          "apports": "Ajoute l'assistance active à la conduite sur autoroute avec changement de voie, la clé digitale, le système audio Bose et la pompe à chaleur.",
+          "prix": null
+        }
+      ],
       "conseillable": true
     },
     {
@@ -353,18 +543,18 @@
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/TUCSON-HEV",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_2024_PHEV_Features_Thumbnail_02",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_2024_PHEV_Medley_30s_FULLHD_16x9_CLEAN_1_komp-1",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Exterior_13_LF_Ext_rgb",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_PHEV_Home_Exterior_3D_AI_16x9",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_2024_NLINE_PHEV_Video_Thumbnail",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_2024_PHEV_NLINE_8s_FULLHD_16x9_CLEAN_1_komp"
       ],
       "photos_interieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Interior_08_SKV_Int",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_PHEV_PRIME_Interior_Rear_4x3_v03",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_PHEV_Steering_Wheel_edit",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_PHEV_Armrest_Type_edit",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Curved_Display_PHEV_T2P_Beauty_edit",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Interior_07_SKV_HUD",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Digital_Cluster_PHEV_T2P_Beauty_SVM_edit",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Digital_Cluster_PHEV_T2P_Beauty_Sport-Mode_edit",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Interior_07_SKV_HUD_edit",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_PHEV_BLACKPACK_Interior_Side",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Center_Console_HEV_T2P_Beauty"
       ],
       "videos": [
@@ -399,15 +589,36 @@
       "longueur_mm": null,
       "offre_loa": null,
       "points_forts": [
-        "Double écran incurvé de 12,3 pouces",
-        "Jusqu'à 25% d'économie de carburant par rapport au thermique",
+        "Hybridation automatique sans besoin de recharge externe",
+        "Habitacle spacieux avec double écran incurvé 12,3 pouces",
         "Garantie 5 ans kilométrage illimité",
-        "Surveillance des angles morts par affichage caméra au tableau de bord",
-        "Connectivité Apple CarPlay et Android Auto sans fil"
+        "Systèmes d'aide à la conduite Hyundai SmartSense complets"
       ],
-      "profil_ideal": "Conducteurs recherchant un SUV polyvalent et technologique souhaitant réduire leur consommation sans la contrainte de la recharge électrique manuelle.",
+      "profil_ideal": "Convient aux familles ou conducteurs urbains cherchant un SUV polyvalent et confortable sans les contraintes de branchement d'un véhicule électrique.",
       "a_eviter_si": null,
       "motorisation": "hybride",
+      "finitions": [
+        {
+          "nom": "Initia",
+          "apports": "Finition d'entrée de gamme incluant l'aide au stationnement, la caméra de recul, la climatisation automatique et le système multimédia 12 pouces.",
+          "prix": null
+        },
+        {
+          "nom": "Intuitive",
+          "apports": "Ajoute l'alerte de circulation transversale arrière, le chargeur sans fil, les rails de toit, le siège passager réglable en hauteur, la surveillance des angles morts et le volant cuir.",
+          "prix": null
+        },
+        {
+          "nom": "N Line Creative",
+          "apports": "Ajoute le design dynamique N Line, des jantes 18 pouces, des compteurs numériques 12 pouces, le régulateur adaptatif, des sièges cuir/tissu chauffants et des vitres surteintées.",
+          "prix": null
+        },
+        {
+          "nom": "Ultime Edition",
+          "apports": "Ajoute le toit ouvrant panoramique, le hayon mains-libres, la caméra 360° avec vue 3D, les jantes 19 pouces, les sièges électriques à mémoire, les sièges ventilés et le système audio premium Krell.",
+          "prix": null
+        }
+      ],
       "conseillable": true
     },
     {
@@ -417,22 +628,22 @@
       "description": "Découvrez le nouveau SUV hybride rechargeable, TUCSON PHEV, avec son design affiné, son intérieur spacieux totalement repensé et sa technologie de pointe.",
       "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Plug-in_Hybrid_MY25_2024",
       "photos_exterieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Exterior_01a_KV_Talent",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_PHEV_03_Side_Hero_3000x2099",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_TucsonRange_10s_16x9",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/TUCSON-PHEV-2",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_2024_PHEV_Features_Thumbnail_02",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_2024_PHEV_Medley_30s_FULLHD_16x9_CLEAN_1_komp",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Exterior_13_LF_Ext_rgb",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Exterior_14_LF_Ext_Charging_rgb",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_2024_PHEV_Video_Thumbnail_02",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Exterior_06_SKV_IFS"
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_PHEV_Home_Exterior_3D_AI_16x9",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_PHEV_2_City_3D_AI",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_PHEV_Sunroof_16x9"
       ],
       "photos_interieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Interior_08_SKV_Int",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_PHEV_PRIME_Interior_Rear_4x3_v03",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Curved_Display_PHEV_T2P_Beauty_edit",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Interior_07_SKV_HUD",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Digital_Cluster_PHEV_T2P_Beauty_SVM_edit",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_PHEV_BLACKPACK_Interior_Side",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Digital_Cluster_PHEV_T2P_Beauty_Sport-Mode_edit",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Digital_Cluster_PHEV_T2P_Beauty",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Tucson_PHEV_2024_Interior_07_SKV_HUD_edit",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Climate_Control_PHEV_T2P_Beauty_edit",
         "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Interior_2024_Center_Console_HEV_T2P_Beauty"
       ],
@@ -466,14 +677,36 @@
       "longueur_mm": null,
       "offre_loa": null,
       "points_forts": [
-        "Puissance combinée performante de 288 ch",
-        "Double écran panoramique incurvé (2 x 12,3 pouces)",
-        "Garantie 5 ans kilométrage illimité",
-        "Système d'aide à la conduite sur autoroute 1.5"
+        "Puissance combinée de 288 ch",
+        "Double écran panoramique incurvé de 12,3 pouces",
+        "Systèmes d'aide à la conduite avancés (HDA 1.5)",
+        "Garantie 5 ans kilométrage illimité"
       ],
-      "profil_ideal": "Ce véhicule convient parfaitement aux conducteurs effectuant des trajets quotidiens courts (domicile-travail) en mode 100% électrique tout en conservant la polyvalence d'un moteur thermique pour les longs trajets.",
-      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous n'avez pas de solution de recharge régulière à domicile ou au travail, car son efficience et ses économies de carburant dépendent de l'utilisation de la batterie.",
+      "profil_ideal": "Ce véhicule convient aux conducteurs réalisant des trajets quotidiens courts en mode électrique tout en ayant besoin de polyvalence pour de longs trajets sans contrainte de recharge.",
+      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous n'avez pas la possibilité de recharger régulièrement la batterie à domicile ou sur une borne, car vous ne profiterez pas de l'efficience du mode hybride rechargeable.",
       "motorisation": "hybride rechargeable",
+      "finitions": [
+        {
+          "nom": "Initia",
+          "apports": "Finition d'entrée de gamme incluant aide au stationnement, caméra de recul, climatisation automatique et système multimédia 12 pouces.",
+          "prix": null
+        },
+        {
+          "nom": "Intuitive",
+          "apports": "Ajoute l'alerte de circulation transversale arrière, la surveillance active des angles morts, le chargeur sans fil, les rails de toit et un volant gainé cuir.",
+          "prix": null
+        },
+        {
+          "nom": "N Line Creative",
+          "apports": "Ajoute un design extérieur dynamique N Line, des jantes 18 pouces, des compteurs numériques 12 pouces, un régulateur de vitesse adaptatif et une sellerie cuir/alcantara.",
+          "prix": null
+        },
+        {
+          "nom": "Ultime Edition",
+          "apports": "Ajoute une caméra 360° avec vue 3D, des jantes 19 pouces, un toit ouvrant panoramique, des sièges électriques ventilés et un système audio premium Krell.",
+          "prix": null
+        }
+      ],
       "conseillable": true
     },
     {
@@ -523,7 +756,7 @@
       ],
       "categorie": "SUV compact",
       "places": 5,
-      "prix_a_partir_de": 44800,
+      "prix_a_partir_de": 45800,
       "autonomie_km": 570,
       "batterie_kwh": 84,
       "puissance_ch": 325,
@@ -532,28 +765,33 @@
       "longueur_mm": 4655,
       "offre_loa": null,
       "points_forts": [
-        "Recharge ultra-rapide de 10 à 80 % en seulement 18 minutes grâce au système 800 V",
-        "Autonomie WLTP généreuse allant jusqu'à 570 km",
-        "Espace intérieur important avec un empattement de 3 000 mm",
-        "Volume de coffre de 520 litres adapté aux besoins familiaux"
+        "Recharge ultra-rapide 10-80% en 18 minutes",
+        "Autonomie maximale de 570 km WLTP",
+        "Habitacle spacieux avec empattement de 3 000 mm",
+        "Technologie 800 V performante"
       ],
-      "profil_ideal": "Ce véhicule convient parfaitement aux familles et aux conducteurs effectuant de longs trajets qui recherchent un habitacle spacieux et une technologie de recharge parmi les plus rapides du marché.",
-      "a_eviter_si": "Ce modèle n'est pas recommandé si vous recherchez un véhicule de petit gabarit pour stationner facilement dans des espaces urbains très restreints.",
+      "profil_ideal": "Ce véhicule convient aux familles ou aux conducteurs recherchant un SUV spacieux et technologique, idéal pour ceux qui privilégient la rapidité de recharge sur les longs trajets.",
+      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous disposez d'un budget serré à l'achat ou si vous n'avez pas accès à une solution de recharge à domicile ou au travail pour optimiser les coûts d'usage.",
       "motorisation": "100% electrique",
       "finitions": [
         {
           "nom": "Intuitive",
-          "apports": "Elle dispose de l'accès mains-libres, de l'aide au stationnement avec caméra de recul, de compteurs numériques 12,3 pouces et de jantes alliage 19 pouces.",
+          "apports": "Cette finition constitue le niveau d'entrée de gamme incluant l'aide au stationnement, la caméra de recul, le maintien de voie, les compteurs numériques 12,3 pouces et les jantes alliage 19 pouces.",
           "prix": null
         },
         {
           "nom": "Creative",
-          "apports": "Elle ajoute l'assistance à la conduite sur autoroute (Niveau 2), des feux Matrix LED intelligents, un hayon électrique mains-libres et des sièges en cuir réglables électriquement.",
+          "apports": "Cette finition ajoute l'assistance à la conduite sur autoroute, la calandre rétroéclairée, le chargeur sans fil, les feux Matrix LED, le hayon électrique et les sièges cuir réglables électriquement.",
+          "prix": null
+        },
+        {
+          "nom": "Executive",
+          "apports": "Cette finition ajoute l'affichage tête-haute, la caméra 360°, le stationnement automatique, les jantes 20 pouces, les sièges avant chauffants et ventilés à mémoire, le système audio Bose et le toit vitré panoramique.",
           "prix": null
         },
         {
           "nom": "N Line",
-          "apports": "Elle se dote d'un design sportif exclusif, de l'affichage tête-haute, d'une caméra 360°, d'un système audio premium Bose et d'un toit vitré panoramique.",
+          "apports": "Cette finition ajoute un design extérieur sportif avec des boucliers et jantes spécifiques, un ciel de toit noir et une sellerie cuir/alcantara avec surpiqures rouges.",
           "prix": null
         }
       ],
@@ -606,31 +844,36 @@
       ],
       "categorie": "SUV familial",
       "places": 7,
-      "prix_a_partir_de": 50400,
+      "prix_a_partir_de": 52200,
       "autonomie_km": null,
       "batterie_kwh": null,
-      "puissance_ch": 253,
-      "coffre_l": null,
+      "puissance_ch": 215,
+      "coffre_l": 992,
       "recharge_10_80_min": null,
       "longueur_mm": 4830,
       "offre_loa": null,
       "points_forts": [
-        "Capacité de 7 places avec habitacle généreux",
-        "Sécurité renforcée avec 10 airbags de série",
-        "Cockpit digital incurvé avec deux écrans de 12,3 pouces"
+        "Habitabilité généreuse pour 7 passagers",
+        "Volume de coffre important de 992 litres",
+        "Garantie 5 ans kilométrage illimité"
       ],
-      "profil_ideal": "Ce véhicule convient parfaitement aux familles nombreuses recherchant un SUV spacieux, technologique et polyvalent pour alterner entre ville et grands espaces.",
-      "a_eviter_si": "À éviter si vous circulez exclusivement dans des zones urbaines très denses aux stationnements étroits ou si vous n'avez pas l'utilité des 7 places.",
+      "profil_ideal": "Ce véhicule convient parfaitement aux familles nombreuses recherchant un SUV spacieux et polyvalent pour les trajets quotidiens comme pour les départs en vacances sans contrainte de recharge électrique.",
+      "a_eviter_si": "Ce modèle n'est pas le bon choix si vous privilégiez une conduite 100% électrique au quotidien ou si vous cherchez un véhicule compact pour un usage exclusivement urbain.",
       "motorisation": "hybride",
       "finitions": [
         {
           "nom": "Intuitive",
-          "apports": "Cette version de base propose 7 places, l'accès mains-libres, l'aide au stationnement avec caméra de recul et des sièges avant chauffants.",
+          "apports": "Finition d'entrée de gamme incluant 7 places, aide au stationnement, climatisation automatique, sièges avant et volant chauffants, et système multimédia 12 pouces.",
           "prix": null
         },
         {
           "nom": "Creative",
-          "apports": "Elle ajoute le chargeur sans fil, les compteurs numériques 12 pouces, les jantes alliage 20 pouces et la sellerie cuir avec réglages électriques.",
+          "apports": "Ajoute le chargeur sans fil, les compteurs numériques 12 pouces, les jantes 20 pouces, les pare-soleil arrière, les sièges cuir électriques et les vitres surteintées.",
+          "prix": null
+        },
+        {
+          "nom": "Executive",
+          "apports": "Ajoute l'assistance à la conduite sur autoroute, la caméra 360°, les sièges avant ventilés à mémoire, la surveillance des angles morts, le système audio Bose et le toit vitré double.",
           "prix": null
         }
       ],
@@ -679,8 +922,8 @@
       ],
       "categorie": "SUV familial",
       "places": 7,
-      "prix_a_partir_de": 59700,
-      "autonomie_km": 65,
+      "prix_a_partir_de": 61600,
+      "autonomie_km": 54,
       "batterie_kwh": 13.8,
       "puissance_ch": 253,
       "coffre_l": null,
@@ -688,34 +931,129 @@
       "longueur_mm": null,
       "offre_loa": null,
       "points_forts": [
-        "Capacité de 7 places de série",
-        "Sécurité renforcée avec 10 airbags",
-        "Double écran panoramique de 12,3 pouces",
-        "Autonomie électrique urbaine jusqu'à 65 km"
+        "Habitacle spacieux avec 7 vraies places",
+        "Motorisation hybride rechargeable de 253 ch",
+        "Transmission intégrale HTRAC",
+        "Garantie 5 ans kilométrage illimité",
+        "Équipements de sécurité avancés avec 10 airbags"
       ],
-      "profil_ideal": "Familles nombreuses cherchant un véhicule spacieux et sécurisé, capable de rouler en mode électrique pour les trajets quotidiens tout en conservant la polyvalence pour les longs trajets.",
-      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous n'avez pas de solution de recharge régulière pour exploiter la motorisation hybride rechargeable.",
+      "profil_ideal": "Ce véhicule convient parfaitement aux familles nombreuses cherchant un SUV polyvalent capable de réaliser leurs trajets quotidiens en mode électrique tout en conservant une grande autonomie pour les longs voyages.",
+      "a_eviter_si": "Ce modèle est à éviter si vous n'avez pas de solution de recharge à domicile ou au travail, car l'intérêt de la motorisation hybride rechargeable ne peut être pleinement exploité sans une recharge régulière.",
       "motorisation": "hybride rechargeable",
       "finitions": [
         {
           "nom": "Intuitive",
-          "apports": "Cette version de base inclut 7 places, l'accès mains-libres, l'aide au stationnement avec caméra de recul et des sièges avant chauffants.",
+          "apports": "Finition d'entrée de gamme incluant 7 places, aide au stationnement, climatisation automatique, sièges et volant chauffants, et système multimédia 12 pouces.",
           "prix": null
         },
         {
           "nom": "Creative",
-          "apports": "Elle ajoute le chargeur sans fil, les compteurs numériques 12 pouces, les jantes alliage 20 pouces et la sellerie cuir réglable électriquement.",
+          "apports": "Ajoute un chargeur sans fil, des compteurs numériques 12 pouces, des jantes 20 pouces, des pare-soleil arrière, des sièges cuir électriques et des vitres surteintées.",
           "prix": null
         },
         {
           "nom": "Executive",
-          "apports": "Elle intègre l'assistance à la conduite de niveau 2, la caméra 360°, le système audio premium Bose et la surveillance active des angles morts.",
+          "apports": "Ajoute l'assistance à la conduite sur autoroute niveau 2, la caméra 360°, la commande de stationnement à distance, les sièges ventilés à mémoire, la surveillance des angles morts et le système audio Bose.",
           "prix": null
         },
         {
           "nom": "Calligraphy",
-          "apports": "Elle se distingue par sa sellerie en cuir Nappa, sa boîte à gants à désinfection UV-C et ses éléments de design extérieurs noirs.",
+          "apports": "Ajoute une boîte à gants avec désinfection UV-C, des éléments de design extérieurs noirs, une sellerie cuir Nappa et des sièges avant multi-confort avec repose-mollets.",
           "prix": null
+        }
+      ],
+      "conseillable": true
+    },
+    {
+      "slug": "staria-electric",
+      "nom": "STARIA Electric",
+      "url": "https://www.hyundai.com/fr/fr/modeles/staria-electric.html",
+      "description": "Découvrez Hyundai STARIA Electric, un grand monospace 100 % électrique offrant jusqu’à 430 km d'autonomie et une recharge ultra-rapide de 10 à 80 % en 20 minutes.",
+      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA_Electric_Luxury",
+      "photos_exterieur": [
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Exterior_Driving-Shot_Hero",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Exterior_Rear_3x4",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_CloseUp_Wheel_3x4",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_CloseUp_DRL_1x1",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Exterior_Front_1x1",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Exterior_CloseUp-Light_1x1",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Luxury_Top_16x9",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Wagon_Top_16x9"
+      ],
+      "photos_interieur": [
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Exterior_Interior_Film_Thumbnail_16x9",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Interior_Dashboard_3x4",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Interior_Seats_3x4",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Interior-Cargo-space_16x9",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Interior_Centre-Box_4x3",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Interior_USB-C-Charging_4x3",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Interior_Seating_16x9",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Interior_Dashboard_16x9"
+      ],
+      "videos": [],
+      "faq": [
+        {
+          "question": "Quelle est la capacité de la batterie de Hyundai STARIA Electric ?",
+          "reponse": "STARIA Electric est équipé d'une batterie de 84 kWh et d’un moteur électrique de 160 kW sur le train avant. Son architecture 800 V assure une puissance élevée sans surchauffe, autorisant des recharges rapides répétées et une fiabilité exemplaire sur longs trajets. Les derniers modèles 100 % électriques de Hyundai intègrent des modules de batterie éprouvés qui garantissent durabilité et efficacité thermique."
+        },
+        {
+          "question": "Quelle est la vitesse de recharge de STARIA Electric ?",
+          "reponse": "Sur une borne rapide en courant continu, STARIA Electric passe de 10 à 80 % de charge en 20 minutes environ dans des conditions optimales. Pour la recharge quotidienne à domicile ou au travail, il intègre un chargeur CA de 11 kW. Le trappe de charge intègre une protection chauffante pour un confort d'utilisation idéal par temps froid."
+        },
+        {
+          "question": "Quelle est l’autonomie de Hyundai STARIA Electric ?",
+          "reponse": "Avec une autonomie estimée jusqu'à 430 km en cycle WLTP, STARIA Electric se classe parmi les meilleurs de sa catégorie. L'alliance d'une batterie haute capacité, d'un moteur efficient et de l'architecture 800 V garantit une consommation maîtrisée, en ville, sur autoroute comme sur parcours mixte."
+        },
+        {
+          "question": "Combien de places y a-t-il à bord de STARIA Electric ?",
+          "reponse": "STARIA Electric est disponible dans deux versions :\r\nSTARIA Electric 9 places offre le confort d'un véritable salon grâce à une longueur aux jambes des plus généreuses et à un volume de chargement pouvant atteindre 1 303 litres.\r\nSTARIA Electric Luxury 7 places gratifie, quant à lui, ses occupants d’un confort raffiné doublé d'une modularité intérieure exceptionnelle."
+        },
+        {
+          "question": "Quelle est la capacité de chargement de Hyundai STARIA Electric ?",
+          "reponse": "STARIA Electric Luxury 7 places revendique un volume de chargement de 435 litres derrière la troisième rangée de sièges.\r\nSTARIA Electric 9 places offre jusqu’à 1 303 litres de volume de chargement"
+        },
+        {
+          "question": "Quelle est la capacité de remorquage de STARIA Electric ?",
+          "reponse": "Avec une capacité de remorquage de 2 000 kg (freinée), STARIA Electric se prête parfaitement à la traction de remorques, de bateaux et autres équipements de loisirs. Il bénéficie de technologies de gestion thermique optimisées, dont des systèmes de refroidissement avancé et de conditionnement de batterie, qui permettent de maintenir des performances régulières en cas de transport de charges lourdes ou de sessions de recharge rapide répétées. STARIA Electric garantit ainsi une excellente fiabilité de remorquage tout en préservant son confort de conduite et l’efficience globale de son système de propulsion."
+        },
+        {
+          "question": "STARIA Electric est-il compatible avec la recharge bidirectionnelle V2L (Vehicle to Load) ?",
+          "reponse": "Oui, STARIA Electric intègre la technologie V2L (Vehicle-to-Load). Vous pouvez alimenter vos appareils ou charger des équipements électriques jusqu'à 3,5 kW grâce à la prise embarquée de 230 V ou au port de charge extérieur. La fonction de recharge bidirectionnelle (V2L) vous offre la possibilité de disposer de votre propre source d'alimentation électrique lorsque vous êtes sur la route et n'avez aucun accès au réseau électrique."
+        },
+        {
+          "question": "Quand STARIA Electric sera-t-il commercialisé ?",
+          "reponse": "STARIA Electric sera commercialisé en Corée du Sud et en Europe au premier semestre 2026, avant d’être déployé sur d’autres marchés. Les détails du lancement commercial seront précisés très prochainement sur chaque marché, alors même que l’entreprise poursuit sa mission visant à fournir à ses clients du monde entier des solutions de mobilité durables et centrées sur l’humain."
+        },
+        {
+          "question": "Fiche technique - STARIA Electric",
+          "reponse": "Fiche technique - STARIA Electric"
+        }
+      ],
+      "categorie": "monospace",
+      "places": 9,
+      "prix_a_partir_de": 67400,
+      "autonomie_km": 430,
+      "batterie_kwh": 84,
+      "puissance_ch": 217,
+      "coffre_l": 435,
+      "recharge_10_80_min": 20,
+      "longueur_mm": null,
+      "offre_loa": null,
+      "points_forts": [
+        "Autonomie jusqu'à 430 km WLTP",
+        "Recharge 10-80% en 20 minutes",
+        "Capacité de remorquage de 2 000 kg",
+        "Technologie V2L (3,5 kW) pour alimenter des appareils",
+        "Modularité intérieure avec versions 7 ou 9 places"
+      ],
+      "profil_ideal": "Ce véhicule convient aux familles nombreuses ou aux professionnels recherchant un espace intérieur généreux et une grande modularité avec une motorisation 100% électrique.",
+      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous avez besoin d'un gabarit compact pour circuler facilement en centre-ville ou si votre budget est limité.",
+      "motorisation": "100% electrique",
+      "finitions": [
+        {
+          "nom": "VIP",
+          "apports": "Finition haut de gamme proposant une configuration 7 ou 9 places avec des équipements de confort et de technologie avancés.",
+          "prix": 67400
         }
       ],
       "conseillable": true
@@ -772,206 +1110,33 @@
       "longueur_mm": 5060,
       "offre_loa": null,
       "points_forts": [
-        "Autonomie WLTP importante jusqu'à 620 km",
-        "Recharge ultra-rapide 10-80 % en 24 min grâce au système 800 V",
-        "Volume de chargement maximal impressionnant de 2 494 litres",
-        "Modularité intérieure avec 7 places et sièges relaxants ou pivotants"
+        "Autonomie maximale de 620 km WLTP",
+        "Recharge ultra-rapide 10-80% en 24 minutes",
+        "Habitacle modulable jusqu'à 7 places avec plancher plat",
+        "Technologie V2L pour alimenter des appareils externes",
+        "Garantie 5 ans kilométrage illimité"
       ],
-      "profil_ideal": "Familles nombreuses recherchant un véhicule électrique haut de gamme offrant un espace intérieur maximal et la capacité de réaliser de longs trajets grâce à sa recharge rapide.",
-      "a_eviter_si": "Ce véhicule n'est pas recommandé pour les conducteurs circulant principalement dans des zones urbaines aux rues étroites ou disposant de places de parking limitées en raison de sa longueur de 5,06 mètres.",
+      "profil_ideal": "Ce véhicule convient aux familles nombreuses recherchant un SUV électrique spacieux, confortable et capable d'effectuer de longs trajets grâce à sa recharge rapide.",
+      "a_eviter_si": "Ce véhicule est à éviter si vous avez besoin d'un gabarit compact pour circuler facilement en ville ou si votre budget est limité par un prix d'achat élevé.",
       "motorisation": "100% electrique",
       "finitions": [
         {
           "nom": "Creative",
-          "apports": "Elle intègre de série le cockpit numérique incurvé, la climatisation tri-zones, l'assistance à la conduite de niveau 2 et des sièges en cuir et laine chauffants.",
+          "apports": "Finition d'entrée de gamme incluant notamment le cockpit numérique, les sièges chauffants et les aides à la conduite de niveau 2.",
           "prix": null
         },
         {
           "nom": "Executive",
-          "apports": "Elle ajoute la caméra 360°, le stationnement automatique à distance, le système audio Bose et le toit ouvrant panoramique.",
+          "apports": "Ajoute la caméra 360°, les jantes 20 pouces, le système audio Bose, le toit ouvrant panoramique et des sièges avant ventilés avec fonction relaxation.",
           "prix": null
         },
         {
           "nom": "Calligraphy",
-          "apports": "Elle se distingue par sa sellerie en cuir Nappa, ses rétroviseurs extérieurs caméra, son ciel de toit en Alcantara et son style spécifique.",
+          "apports": "Ajoute une sellerie cuir Nappa, des finitions intérieures et extérieures spécifiques, un ciel de toit en Alcantara et des rétroviseurs extérieurs caméra.",
           "prix": null
         }
       ],
       "conseillable": true
-    },
-    {
-      "slug": "ioniq3",
-      "nom": "IONIQ 3",
-      "url": "https://www.hyundai.com/fr/fr/modeles/ioniq3.html",
-      "description": "Découvrez Hyundai IONIQ 3. Une voiture 100 % électrique compacte, spacieuse et irrésistiblement moderne avec jusqu’à 496 km d’autonomie.",
-      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3",
-      "photos_exterieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Exterior-Front-Side_3_Three-Quarter-Front",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Exterior_Lifestyle_Side_16x9",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_USP_Film_Thumbnail_16x9",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Exterior-Rear_2_Three-Quarter-Rear",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Graphic-Element_Line",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Range_Counter_Animation-Thumbnail",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Battery-Icon",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Exterior-Front_Headlight-Closeup_20-LED-Lights"
-      ],
-      "photos_interieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Interior_Centre-Console_16_Interior-Chess",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Interior_Lifestyle_3x4",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Interior_Animation_Thumbnail_3x4",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Interior_Front_Storage_4x3",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Interior_Trunk_Megabox_Lifestyle_4x3",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Interior_5-Rear-Seats",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Bose-Sound-System_260407_HME_BJ1_N_WP_Teaser_4_15s_FULLHD_16x9_BOSE",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_3_Interior_Infotainment_Lifestyle_1x1"
-      ],
-      "videos": [],
-      "faq": [
-        {
-          "question": "Qu’est-ce que Hyundai IONIQ 3 ?",
-          "reponse": "Hyundai IONIQ 3 est un véhicule électrique compact alliant un design audacieux à un intérieur spacieux et confortable, ainsi qu’à une technologie facile à utiliser."
-        },
-        {
-          "question": "Comment IONIQ 3 rend-elle la technologie électrique simple et facile à utiliser ?",
-          "reponse": "La technologie de IONIQ 3 est conçue pour simplifier la conduite au quotidien plutôt que d’ajouter de la complexité.\r\nDes fonctionnalités telles que la clé numérique permettent un accès sans clé via smartphone ou objets connectés, tandis que le système Plug &amp; Charge, le planificateur d’itinéraire pour véhicules électriques et la fonctionnalité V2L intérieure et extérieure offrent une expérience de conduite et de recharge fluide.\r\nLa recharge rapide en courant continu (DC) de 10 à 80 % s’effectue en 29 minutes dans des conditions optimales, et est complétée par une capacité de recharge en courant alternatif (AC) allant jusqu’à 22 kW."
-        },
-        {
-          "question": "Qu’est-ce que Hyundai Pleos Connect ?",
-          "reponse": "Pleos Connect est un système d’infodivertissement de nouvelle génération pour les véhicules Hyundai, basé sur le système d’exploitation Android Automotive OS, offrant des fonctionnalités uniques, personnalisables et intuitives.\r\nIONIQ 3 est le premier modèle Hyundai en Europe à intégrer ce système."
-        },
-        {
-          "question": "Quelles sont les principales fonctionnalités du système d’infodivertissement Hyundai Pleos Connect ?",
-          "reponse": "Les principaux points forts du système d’infodivertissement Hyundai Pleos Connect sont :\r\n• Applications préinstallées permettant d’accéder aux médias, à la navigation, à la connexion téléphonique, à Apple CarPlay et Android Auto, entre autres.\r\n• Pleos Connect App Market : une plateforme ouverte de type marketplace permettant aux développeurs tiers de créer des applications adaptées aux goûts et aux besoins évolutifs des clients.\r\n• Reconnaissance vocale améliorée par l’IA."
-        },
-        {
-          "question": "Comment IONIQ 3 répond-elle aux besoins des clients européens ?",
-          "reponse": "IONIQ 3 a été développée pour répondre aux besoins des conducteurs du quotidien ainsi que des jeunes familles accordent autant d’importance aux fonctionnalités qu’au style.\r\nBasée sur la plateforme électrique e-GMP de Hyundai Motor Group et dotée d’une architecture électrique de 400 volts, elle offre un équilibre entre efficacité, autonomie et capacités de recharge, pensé pour un usage confortable et simple au quotidien.\r\nDeux options de batterie sont proposées, avec des autonomies estimées selon le cycle WLTP de plus de 344 km (batterie 42 kWh) et de plus de 496 km (batterie 61 kWh), permettant à chacun de choisir la configuration la mieux adaptée à son mode de vie."
-        },
-        {
-          "question": "De quelle manière  IONIQ 3 parvient-elle à proposer un habitacle spacieux et un confort élevé, malgré son gabarit compact ?",
-          "reponse": "Malgré ses dimensions extérieures compactes, IONIQ 3 offre un intérieur spacieux et modulable, conçu autour du confort des passagers, avec un habitacle aménagé où les éléments sont agencés comme du mobilier afin de créer un environnement chaleureux et intuitif.\r\nUn empattement long et un plancher plat permettent de dégager un espace généreux pour les jambes et la tête, tandis qu’un grand coffre améliore la praticité au quotidien."
-        },
-        {
-          "question": "Qu’est-ce que Hyundai IONIQ ?",
-          "reponse": "IONIQ est une gamme entièrement dédiée à une mobilité de nouvelle génération. Découvrez une lignée de modèles primés : du SUV électrique 7 places de IONIQ 9 à l’agile IONIQ 3, sans oublier IONIQ 5 et sa déclinaison haute performance IONIQ 5 N. Chaque véhicule électrique de notre catalogue est conçu pour simplifier votre passage à l'électrique, notamment grâce à des solutions de recharge ultra-rapide et aux différentes aides à l'achat disponibles (voir modèles éligibles)."
-        },
-        {
-          "question": "Quelles sont les dimensions la Hyundai IONIQ 3 ?",
-          "reponse": "Hyundai IONIQ 3 mesure 4 155 mm de longueur (4 170 mm pour la version N Line), 1 800 mm de largeur, 1 505 mm de hauteur, et dispose d’un empattement de 2 680 mm, ce qui lui confère un gabarit compact mais spacieux."
-        }
-      ],
-      "categorie": "citadine",
-      "places": 5,
-      "prix_a_partir_de": null,
-      "autonomie_km": 497,
-      "batterie_kwh": 61,
-      "puissance_ch": null,
-      "coffre_l": 441,
-      "recharge_10_80_min": 29,
-      "longueur_mm": 4170,
-      "offre_loa": null,
-      "points_forts": [
-        "Autonomie de référence jusqu'à 497 km WLTP",
-        "Recharge rapide de 10 à 80 % en 29 minutes",
-        "Volume de coffre de 441 L avec rangements sous plancher",
-        "Fonction V2L permettant d'alimenter des appareils jusqu'à 3,6 kW",
-        "Système d'infodivertissement Pleos Connect avec écran jusqu'à 14,6\""
-      ],
-      "profil_ideal": "Conducteurs urbains et jeunes familles recherchant un véhicule compact facile à manœuvrer sans compromis sur l'habitabilité et l'autonomie pour les longs trajets.",
-      "a_eviter_si": "Ce véhicule n'est pas adapté si vous avez besoin de plus de 5 places ou si vous recherchez une berline de grand gabarit.",
-      "motorisation": "100% electrique",
-      "finitions": [],
-      "conseillable": true
-    },
-    {
-      "slug": "ioniq5-n",
-      "nom": "IONIQ 5 N",
-      "url": "https://www.hyundai.com/fr/fr/modeles/ioniq5-n.html",
-      "description": "Découvrez Hyundai IONIQ 5 N, notre premier modèle N 100% électrique. Profitez de hautes performances, avec 650 ch et atteignez les 100 km/h en seulement 3,4 secondes.",
-      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_MY25_2024",
-      "photos_exterieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/01_IONIQ5N_Exterior_Driving_Circuit_Front_01_crop",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Animation_Walkthrough_MY24_21x9_1_edit_1",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Exterior_2023_PI_SHOT10_Side_Lights_On",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/05_IONIQ5N_Exterior_Driving_Winding_Road_Rear_01",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/03_IONIQ5N_Exterior_Driving_Circuit_Front_02",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/IONIQ_5_N_2023_Highlights_Sound_Background",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/11_IONIQ5N_Exterior_Static_Warehouse_Profile_01",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_2023_Highlights_Pillar_01"
-      ],
-      "photos_interieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/24_IONIQ5N_Interior_Static_Circuit_Paddle_Shifting",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/17_IONIQ5N_Interior_Driving_Warehouse_Interior_edit",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/21_IONIQ5N_Interior_Static_Circuit_Interior",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/21_IONIQ5N_Interior_Static_Circuit_Interior_crop",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Digital_Cluster_NMODE",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Interior_2023_BOSE_Speaker",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Interior_2023_Wireless_Charging_edit",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Interior_2023_Shot_42_Usb_C_Front"
-      ],
-      "videos": [],
-      "faq": [],
-      "categorie": "SUV compact",
-      "places": 5,
-      "prix_a_partir_de": null,
-      "autonomie_km": 448,
-      "batterie_kwh": 84,
-      "puissance_ch": 650,
-      "coffre_l": null,
-      "recharge_10_80_min": 18,
-      "longueur_mm": null,
-      "offre_loa": null,
-      "points_forts": [
-        "Performances de supercar avec 650 ch et un 0 à 100 km/h en 3,4 s",
-        "Recharge ultra-rapide de 10 à 80 % en seulement 18 minutes grâce au système 800V",
-        "Technologies N e-Shift et N Active Sound+ pour des sensations de conduite immersives",
-        "Conception optimisée pour le circuit avec N Drift Optimizer et gestion thermique avancée"
-      ],
-      "profil_ideal": "Les passionnés de pilotage et de sensations fortes qui recherchent un véhicule électrique capable de performances sur circuit tout en restant utilisable au quotidien.",
-      "a_eviter_si": "Vous privilégiez l'efficience énergétique et l'autonomie maximale plutôt que la puissance brute et les sensations sportives.",
-      "motorisation": "100% electrique",
-      "finitions": [],
-      "conseillable": true
-    },
-    {
-      "slug": "kona-nouvelle-generation",
-      "nom": "kona-nouvelle-generation",
-      "url": "https://www.hyundai.com/fr/fr/modeles/kona-nouvelle-generation.html",
-      "description": "",
-      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/gamme_kona_09-24",
-      "photos_exterieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/gamme_kona_09-24",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_KONA_Electric_N-Line_Exterior_21x9",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_KONA_Electric_MY25_2024",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/visuel-kona-hybrid",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_KONA_EV-BASIS_SHOT05_Side_Lamp_On",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/New-Kona-Cargo-Space",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_KONA_EV_Exterior_2023-LIFESTYLE_01"
-      ],
-      "photos_interieur": [],
-      "videos": [],
-      "faq": [],
-      "categorie": "SUV urbain",
-      "places": 5,
-      "prix_a_partir_de": null,
-      "autonomie_km": null,
-      "batterie_kwh": null,
-      "puissance_ch": 129,
-      "coffre_l": 466,
-      "recharge_10_80_min": 41,
-      "longueur_mm": null,
-      "offre_loa": null,
-      "points_forts": [
-        "Volume de coffre de 466 litres constant sur toutes les motorisations",
-        "Modularité avec dossiers rabattables 40:20:40 et plancher ajustable",
-        "Mises à jour à distance OTA (Over The Air) pour les fonctionnalités",
-        "Clé numérique compatible smartphone et Apple Watch"
-      ],
-      "profil_ideal": "Conducteurs urbains et petites familles recherchant un SUV compact au design futuriste avec une connectivité moderne et un coffre généreux.",
-      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous avez besoin de plus de 5 places ou si vous recherchez une motorisation thermique de haute performance.",
-      "motorisation": "essence",
-      "finitions": [],
-      "conseillable": false
     },
     {
       "slug": "nexo",
@@ -1022,9 +1187,9 @@
           "reponse": "Non, la recharge (ou plus précisément le ravitaillement) nécessite une station dédiée délivrant de l'hydrogène sous pression (700 bars). On ne branche pas NEXO sur une prise secteur. Le réseau de station hydrogène en France se densifie chaque mois, facilitant l'adoption de cette voiture hydrogène sur tout le territoire."
         }
       ],
-      "categorie": "SUV familial",
+      "categorie": "SUV compact",
       "places": 5,
-      "prix_a_partir_de": null,
+      "prix_a_partir_de": 71100,
       "autonomie_km": 826,
       "batterie_kwh": null,
       "puissance_ch": 204,
@@ -1033,115 +1198,140 @@
       "longueur_mm": 4750,
       "offre_loa": null,
       "points_forts": [
-        "Autonomie exceptionnelle jusqu'à 826 km WLTP",
-        "Ravitaillement ultra-rapide en seulement 5 minutes",
-        "Technologie V2L (Vehicle-to-Load) jusqu'à 3,6 kW",
-        "Purification de l'air éliminant 99,9 % des particules fines",
-        "Performances et autonomie stables par temps froid"
+        "Autonomie jusqu'à 826 km",
+        "Ravitaillement en hydrogène en 5 minutes",
+        "Zéro émission à l'échappement",
+        "Technologie V2L pour alimenter des appareils électriques",
+        "Fonctionnement stable par temps froid"
       ],
-      "profil_ideal": "Gros rouleurs cherchant une mobilité zéro émission avec un temps de plein similaire au thermique et une autonomie non impactée par le froid.",
+      "profil_ideal": "Ce véhicule convient aux conducteurs effectuant de longs trajets réguliers souhaitant les avantages de l'électrique sans les contraintes de temps de charge des batteries classiques.",
       "a_eviter_si": "Vous ne disposez pas d'une station hydrogène à 700 bars à proximité, car le véhicule ne peut pas être rechargé sur une prise électrique.",
       "motorisation": "hydrogene",
       "finitions": [],
       "conseillable": true
     },
     {
-      "slug": "ultime-edition",
-      "nom": "ultime-edition",
-      "url": "https://www.hyundai.com/fr/fr/modeles/ultime-edition.html",
-      "description": "",
-      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Exterior-Front-Side_3_Three-Quarter-Front",
+      "slug": "ioniq5-n",
+      "nom": "IONIQ 5 N",
+      "url": "https://www.hyundai.com/fr/fr/modeles/ioniq5-n.html",
+      "description": "Découvrez Hyundai IONIQ 5 N, notre premier modèle N 100% électrique. Profitez de hautes performances, avec 650 ch et atteignez les 100 km/h en seulement 3,4 secondes.",
+      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_MY25_2024",
       "photos_exterieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-3_Exterior-Front-Side_3_Three-Quarter-Front",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/header_MOCEAN",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/170913_nhm_hyu_3022_39L",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Header_Guide_EV",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_TUCSON_Stage",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Runout_KONA_Hybrid_Exterior_Front",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_Runout_TUCSON_Exterior_Building",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_i20_MY24_2023"
-      ],
-      "photos_interieur": [],
-      "videos": [],
-      "faq": [
-        {
-          "question": "Puis-je encore acheter TUCSON HEV et PHEV, KONA Hybrid, i20 ou BAYON ?",
-          "reponse": "Oui. Bien que la production de la génération actuelle touche à sa fin pour laisser place à une nouvelle ère prochainement, la série Ultime Edition est disponible dès maintenant. C'est l'opportunité de profiter de ces modèles dans une version richement équipée."
-        },
-        {
-          "question": "Qu’est-ce que la série Ultime Edition ?",
-          "reponse": "Ultime Edition est une série limitée qui célèbre le succès de nos modèles emblématiques. Elle propose de nombreux équipements sur TUCSON HEV et PHEV, KONA Hybrid, i20 et BAYON."
-        },
-        {
-          "question": "Hyundai propose-t-il des modèles compacts ?",
-          "reponse": "Absolument. La gamme Hyundai offre un large choix de modèles compacts adaptés à tous les besoins. i20 s'impose comme une citadine dynamique et technologique, tandis que BAYON propose l’agilité d'un crossover urbain avec une position de conduite surélevée. Pour ceux qui recherchent plus de polyvalence, KONA Hybrid offre un design futuriste et un espace intérieur généreux dans un format compact."
-        }
-      ],
-      "categorie": "SUV urbain",
-      "places": 5,
-      "prix_a_partir_de": null,
-      "autonomie_km": null,
-      "batterie_kwh": null,
-      "puissance_ch": null,
-      "coffre_l": null,
-      "recharge_10_80_min": null,
-      "longueur_mm": null,
-      "offre_loa": null,
-      "points_forts": [
-        "Équipements exclusifs et configuration suréquipée",
-        "Disponibilité immédiate en stock",
-        "Pack sécurité et connectivité parmi les plus complets",
-        "Position de conduite surélevée et excellente visibilité périphérique"
-      ],
-      "profil_ideal": "Conducteurs recherchant une citadine ou un crossover essence éprouvé, bénéficiant d'une dotation technologique maximale et d'une livraison rapide.",
-      "a_eviter_si": "Vous souhaitez acquérir un véhicule 100% électrique ou si vous préférez attendre les innovations stylistiques de la future génération.",
-      "motorisation": "essence",
-      "finitions": [],
-      "conseillable": false
-    },
-    {
-      "slug": "staria-electric",
-      "nom": "STARIA Electric",
-      "url": "https://www.hyundai.com/fr/fr/modeles/staria-electric.html",
-      "description": "Découvrez le nouveau monospace électrique Hyundai STARIA, équipé d’un système de batterie 800 volts permettant une recharge rapide en courant continu (DC) de 10 à 80 % en environ 20 minutes.",
-      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA_MY25_2024",
-      "photos_exterieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Exterior-Front",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA_Electric_Exterior_3QREAR_V01",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA_Electric_closeup_wheel_V01",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Exterior-Close-up_Charging_Details_04",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA_Electric_Crop_Sound_System"
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/01_IONIQ5N_Exterior_Driving_Circuit_Front_01_crop",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Animation_Walkthrough_MY24_21x9_1_edit_1",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Exterior_2023_PI_SHOT10_Side_Lights_On",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/05_IONIQ5N_Exterior_Driving_Winding_Road_Rear_01",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/03_IONIQ5N_Exterior_Driving_Circuit_Front_02",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/IONIQ_5_N_2023_Highlights_Sound_Background",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/11_IONIQ5N_Exterior_Static_Warehouse_Profile_01",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_2023_Highlights_Pillar_01"
       ],
       "photos_interieur": [
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA_Electric_Interior_dashboard_V01",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA_Electric_Interior_Seats_1_V01",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA_Electric_Interior_navigation_1_V01",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA-Electric_Interior-Close-up_USB-C-Charging-Ports_Details_10",
-        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_STARIA_Electric_Interior_02"
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/24_IONIQ5N_Interior_Static_Circuit_Paddle_Shifting",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/17_IONIQ5N_Interior_Driving_Warehouse_Interior_edit",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/21_IONIQ5N_Interior_Static_Circuit_Interior",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/21_IONIQ5N_Interior_Static_Circuit_Interior_crop",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Digital_Cluster_NMODE",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Interior_2023_BOSE_Speaker",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Interior_2023_Wireless_Charging_edit",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ_5_N_Interior_2023_Shot_42_Usb_C_Front"
       ],
       "videos": [],
       "faq": [],
-      "categorie": "monospace",
-      "places": 9,
-      "prix_a_partir_de": null,
-      "autonomie_km": 400,
+      "categorie": "SUV compact",
+      "places": 5,
+      "prix_a_partir_de": 79000,
+      "autonomie_km": 448,
       "batterie_kwh": 84,
-      "puissance_ch": null,
-      "coffre_l": 435,
-      "recharge_10_80_min": 20,
+      "puissance_ch": 650,
+      "coffre_l": null,
+      "recharge_10_80_min": 18,
       "longueur_mm": null,
       "offre_loa": null,
       "points_forts": [
-        "Recharge ultra-rapide de 10 à 80 % en environ 20 minutes sur chargeur 350 kW",
-        "Grande modularité avec des configurations disponibles en 7 ou 9 places",
-        "Autonomie électrique WLTP atteignant 400 km avec batterie 84 kWh",
-        "Habitacle spacieux à plancher plat avec ports USB-C sur les trois rangées"
+        "Puissance de 650 ch avec 4 roues motrices",
+        "Recharge rapide 10-80% en 18 minutes",
+        "Technologies N e-Shift et N Active Sound+ pour simuler une sportive thermique",
+        "Mode N Drift Optimizer dédié au pilotage sur circuit"
       ],
-      "profil_ideal": "Familles très nombreuses ou professionnels du transport de passagers recherchant un volume intérieur maximal et une motorisation zéro émission.",
-      "a_eviter_si": "Ce véhicule n'est pas le meilleur choix si vous avez besoin d'un volume de coffre très important en configuration 7 places (limité à 435 L) ou si vos trajets ne permettent pas l'accès à des bornes de recharge rapide.",
+      "profil_ideal": "Ce véhicule convient aux passionnés de conduite sportive recherchant les sensations d'une voiture de circuit dans un format électrique polyvalent pour le quotidien.",
+      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous recherchez avant tout l'autonomie maximale ou un budget d'achat contenu, car il est optimisé pour la performance pure au détriment de l'efficience.",
       "motorisation": "100% electrique",
+      "finitions": [],
+      "conseillable": true
+    },
+    {
+      "slug": "ioniq6-n",
+      "nom": "IONIQ 6 N",
+      "url": "https://www.hyundai.com/fr/fr/modeles/ioniq6-n.html",
+      "description": "Découvrez IONIQ 6 N, la berline sportive 100 % électrique pensée pour le quotidien qui allie performances sur circuit et confort absolu.",
+      "photo": "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_2025_Model-Thumbnail_Performance-Blue_1920x1080",
+      "photos_exterieur": [
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6-N_World_Performance_Car_Logo_Transparent",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Driving-Performance_Video-Thumbnail",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Exterior-Front_Driving_CE_N_Exterior_Main_02_Urban",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Exterior-Rear-Quarter_Driving_22_IONIQ-6N_Driving-Rear",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Racing-Car-Intro_Video_Thumbnail",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Exterior-Front-Quarter_Driving_16_IONIQ-6N_Driving-Front-Quarter_Drift-Optimizer",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Exterior-Rear_Driving_17_IONIQ-6N_Driving-Rear-Quarter",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Exterior-Front-Quarter_21_IONIQ-6N_Low-Front-Quarter"
+      ],
+      "photos_interieur": [
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Interior-Cockpit_Driving_23_IONIQ-6N_Interior-Driving",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Interior-Cockpit_Ambient-Shift-Light_23_IONIQ-6N_Interior-Driving_Ambient-Shift-Light",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Interior-Close-up_Steering-Wheel_CE_N_Built-in_Parsu-Bio-Steering-Wheel",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Interior-Seatbelt_Close-Up_32_IONIQ-6N_Interior-belt",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Interior_Seats_CE_N_Built-in_Main_03",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Interior-GoPro-Camera_Close-Up_24_IONIQ-6N_Interior-Gopro",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Interior_V2L-Charging_CE_N_Built-in_Interior_V2L",
+        "https://dmassets.hyundai.com/is/image/hyundaiautoever/Hyundai_IONIQ-6N_Interior-Display_Navigation-Map_CE_N_OnlineMaps_highres"
+      ],
+      "videos": [],
+      "faq": [
+        {
+          "question": "Qu’est-ce que Hyundai IONIQ 6 N ?",
+          "reponse": "Nouvelle Hyundai IONIQ 6 N est une berline sportive 100 % électrique qui allie performances exceptionnelles sur circuit et confort incomparable au quotidien."
+        },
+        {
+          "question": "Quelle est l’autonomie de Hyundai IONIQ 6 N ?",
+          "reponse": "Affichant jusqu’à 487 km d’autonomie et une capacité de recharge de 10 à 80 % en seulement 18 minutes, IONIQ 6 N repose sur la plateforme modulaire internationale électrique de Hyundai."
+        },
+        {
+          "question": "En combien de temps Hyundai IONIQ 6 N est-elle capable d’abattre le 0 à 100 km/h ?",
+          "reponse": "Avec une vitesse maximum de 257 km/h et une capacité d’accélération de 0 à 100 km/h en 3,2 secondes, cette berline hautes performances 100 % électrique a été conçue pour réveiller le pilote qui sommeille en vous."
+        },
+        {
+          "question": "Quelle est la capacité de la batterie de Hyundai IONIQ 6 N ?",
+          "reponse": "IONIQ 6 N est équipée d’une batterie optimisée de 84 kWh qui affiche une puissance et une densité énergétique supérieures à celle de IONIQ 6, lui garantissant ainsi une autonomie et une réactivité accrues."
+        },
+        {
+          "question": "Hyundai IONIQ 6 N est-elle taillée pour la conduite sur circuit ?",
+          "reponse": "IONIQ 6 N a été conçue avec le plus grand soin pour exceller sur la piste, et embarque des technologies de pointe destinées à rehausser ses performances sur circuit. Électrisez vos trajets du quotidien et vos week-ends sur circuit en profitant d’un niveau de performances inégalé."
+        }
+      ],
+      "categorie": "berline",
+      "places": 5,
+      "prix_a_partir_de": 79000,
+      "autonomie_km": 487,
+      "batterie_kwh": 84,
+      "puissance_ch": 650,
+      "coffre_l": null,
+      "recharge_10_80_min": 18,
+      "longueur_mm": null,
+      "offre_loa": null,
+      "points_forts": [
+        "Accélération de 0 à 100 km/h en 3,2 secondes",
+        "Puissance maximale de 650 ch",
+        "Recharge rapide 10-80% en 18 minutes",
+        "Technologies N e-Shift et N Active Sound+ pour simuler une sportive thermique",
+        "Châssis optimisé pour le circuit avec suspension pilotée ECS"
+      ],
+      "profil_ideal": "Ce véhicule convient aux passionnés de conduite sportive recherchant une voiture électrique capable d'offrir des sensations de pilotage intenses sur circuit tout en restant utilisable au quotidien.",
+      "a_eviter_si": "Ce véhicule n'est pas le bon choix si vous privilégiez avant tout un volume de coffre important ou un budget d'achat contenu.",
+      "motorisation": "100% electrique",
+      "finitions": [],
       "conseillable": true
     }
   ],
-  "complete_le": "2026-08-25T15:26:51.373Z"
+  "complete_le": "2026-11-27T16:06:40.979Z"
 }
