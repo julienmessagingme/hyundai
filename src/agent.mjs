@@ -345,6 +345,9 @@ function orienter(s, choix, slug) {
   if (v) s.vehicule_essai = v.slug;
   if (choix === "laisser_choisir") {
     s.etape = ETAPES.CHOIX;
+    // Une seule paire de boutons par tour : le modele les redemandait apres le code postal.
+    if (s.boutons_choix_tour === s.tours) return { sortants: [], consigne: "Les deux boutons viennent de partir : n'ajoute rien." };
+    s.boutons_choix_tour = s.tours;
     return {
       sortants: [
         {
@@ -377,7 +380,16 @@ async function localiser(userNs, s, codePostal) {
   s.code_postal = proches.origine.code_postal;
   s.hors_zone = Boolean(proches.trop_loin);
   s.concession = proches.trop_loin ? null : proches.resultats[0];
-  const o = s.intention ? conclure(s) : orienter(s, "laisser_choisir");
+  // Sans choix encore fait : la concession, puis les deux boutons. Le message est compose par le
+  // code et clot le tour, sinon le modele enchaine et redemande les boutons.
+  const o = s.intention
+    ? conclure(s)
+    : {
+        ...orienter(s, "laisser_choisir"),
+        texte: s.concession
+          ? `La concession la plus proche est ${s.concession.nom}, à ${s.concession.distance_km} km.`
+          : "Il n'y a pas de concession Hyundai à moins de 150 km de chez vous, mais un conseiller peut vous rappeler.",
+      };
   enregistrerLead(userNs, s);
   return { ...o, sortants: [...(s.concession ? [{ type: "lieu", concession: s.concession }] : []), ...o.sortants] };
 }
