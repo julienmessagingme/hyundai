@@ -38,6 +38,13 @@ const schemaEvenement = z.object({
     .optional(),
 });
 
+/** « Bonjour », « salut ! », « hello » : un premier message qui n'attend que le menu. */
+function estUneSalutation(message) {
+  const t = normaliser(message).replace(/[^a-zs]/g, " ").trim();
+  const mots = t.split(/s+/).filter(Boolean);
+  return mots.length <= 3 && (mots.length === 0 || /^(bonjour|bonsoir|salut|hello|coucou|hey|bjr|slt|cc|hi|yo|allo)$/.test(mots[0]));
+}
+
 const normaliser = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 const NORME_SAV = normaliser(BOUTON_SAV);
 
@@ -92,11 +99,14 @@ function journalEnvoi(contactId, resultats) {
 
 async function tour(contactId, message) {
   // Premier message d'un contact (ou après 6 h de silence), qui n'est pas un clic du menu : on lui
-  // présente le menu, comme le faisait l'entrée du flow. Aucun appel au modèle.
+  // présente le menu. Une simple salutation s'arrête là ; une vraie question reçoit ensuite sa
+  // réponse, puisque le message d'accueil invite à la poser directement.
   if (!sessionExistante(contactId) && !detecterEntree(message)) {
     session(contactId); // la reponse suivante, bouton ou phrase, va au modele
     const r = await envoyerMenu(contactId);
-    return console.log(`[menu] ${contactId} "${message.slice(0, 60)}" -> menu ${r.ok ? "ok" : "ECHEC : " + r.erreur}`);
+    console.log(`[menu] ${contactId} "${message.slice(0, 60)}" -> menu ${r.ok ? "ok" : "ECHEC : " + r.erreur}`);
+    if (estUneSalutation(message)) return;
+    await sleep(1500);
   }
 
   const t0 = Date.now();

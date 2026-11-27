@@ -94,11 +94,12 @@ function carteVehicule(v) {
 }
 
 /** Des boutons de réponse. Le titre touché nous revient comme texte du message suivant. */
-function boutons(texte, titres) {
+function boutons(texte, titres, image) {
   return {
     type: "interactive",
     interactive: {
       type: "button",
+      ...(image ? { header: { type: "image", image: { link: image } } } : {}),
       body: { text: borne(texte, 1024) },
       action: {
         buttons: titres.map((title, i) => ({ type: "reply", reply: { id: `choix_${i + 1}`, title } })),
@@ -110,11 +111,14 @@ function boutons(texte, titres) {
 // « Véhicule neuf » et « Véhicule LOA » sont reconnus par `detecterEntree` comme un clic d'entrée ;
 // « Service après-vente » ouvre le formulaire SAV sans passer par le modèle (`BOUTON_SAV`).
 export const BOUTON_SAV = "Service après-vente";
-export const MENU = boutons("Bonjour ! Je suis le conseiller virtuel Hyundai. Que recherchez-vous ?", [
-  "Véhicule neuf",
-  "Véhicule LOA",
-  BOUTON_SAV,
-]);
+// La photo du message d'accueil, servie par le dépôt public (WhatsApp va la chercher par son adresse).
+const IMAGE_ACCUEIL =
+  env.MBA_IMAGE_ACCUEIL || "https://raw.githubusercontent.com/julienmessagingme/hyundai/main/public/accueil.jpg";
+export const MENU = boutons(
+  "Bonjour ! Je suis le conseiller virtuel Hyundai. Appuyez sur un des boutons ci-dessous, ou posez-nous directement votre question !",
+  ["Véhicule neuf", "Véhicule LOA", BOUTON_SAV],
+  IMAGE_ACCUEIL
+);
 
 export const envoyerMenu = (contactId) => envoyer(contactId, MENU);
 
