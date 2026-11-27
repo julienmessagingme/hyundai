@@ -1,0 +1,112 @@
+{
+  "version": "7.1",
+  "screens": [
+    {
+      "id": "SAV",
+      "title": "Service après-vente",
+      "terminal": true,
+      "data": {},
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "TextSubheading",
+            "text": "Votre demande SAV"
+          },
+          {
+            "type": "TextBody",
+            "text": "Quelques informations, et la concession la plus proche vous recontacte."
+          },
+          {
+            "type": "Dropdown",
+            "name": "motif",
+            "label": "Objet de la demande",
+            "required": true,
+            "data-source": [
+              { "id": "panne", "title": "Une panne ou un voyant" },
+              { "id": "garantie", "title": "La garantie" },
+              { "id": "entretien", "title": "L'entretien, la révision" },
+              { "id": "carrosserie", "title": "Carrosserie ou sinistre" },
+              { "id": "rappel", "title": "Une campagne de rappel" },
+              { "id": "autre", "title": "Autre chose" }
+            ]
+          },
+          {
+            "type": "TextInput",
+            "name": "nom",
+            "label": "Nom",
+            "input-type": "text",
+            "required": true
+          },
+          {
+            "type": "TextInput",
+            "name": "modele",
+            "label": "Modèle du véhicule",
+            "input-type": "text",
+            "required": true,
+            "helper-text": "Exemple : Tucson Hybrid"
+          },
+          {
+            "type": "TextInput",
+            "name": "immatriculation",
+            "label": "Immatriculation",
+            "input-type": "text",
+            "required": true,
+            "helper-text": "Exemple : AB-123-CD"
+          },
+          {
+            "type": "TextInput",
+            "name": "kilometrage",
+            "label": "Kilométrage",
+            "input-type": "number",
+            "required": false
+          },
+          {
+            "type": "TextArea",
+            "name": "description",
+            "label": "Décrivez le problème",
+            "required": true,
+            "max-length": 600
+          },
+          {
+            "type": "TextInput",
+            "name": "code_postal",
+            "label": "Code postal",
+            "input-type": "text",
+            "required": true,
+            "helper-text": "Pour trouver la concession la plus proche"
+          },
+          {
+            "type": "RadioButtonsGroup",
+            "name": "creneau",
+            "label": "Rappel souhaité",
+            "required": true,
+            "data-source": [
+              { "id": "matin", "title": "Le matin" },
+              { "id": "apres_midi", "title": "L'après-midi" },
+              { "id": "indifferent", "title": "Peu importe" }
+            ]
+          },
+          {
+            "type": "Footer",
+            "label": "Envoyer",
+            "on-click-action": {
+              "name": "complete",
+              "payload": {
+                "formulaire": "sav",
+                "motif": "${form.motif}",
+                "nom": "${form.nom}",
+                "modele": "${form.modele}",
+                "immatriculation": "${form.immatriculation}",
+                "kilometrage": "${form.kilometrage}",
+                "description": "${form.description}",
+                "code_postal": "${form.code_postal}",
+                "creneau": "${form.creneau}"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -50,7 +50,8 @@ le quota quotidien d'envois de l'API, seul le plafond par minute s'applique.
 | carte véhicule | `interactive` `cta_url` : photo en en-tête, nom et argumentaire, bouton « Voir le modèle » |
 | photo | `image` |
 | concession | `location` (épingle), puis `interactive` `button` : description, « Programmer un essai » / « Être rappelé » |
-| menu | `interactive` `button` : « Véhicule neuf », « Véhicule LOA », « Occasion » |
+| menu | `interactive` `button` : « Véhicule neuf », « Véhicule LOA », « Service après-vente » |
+| formulaire SAV | `interactive` `flow` : le WhatsApp Flow `MBA_FLOW_SAV_ID`, écran `SAV`, jeton `sav` |
 
 Le titre d'un bouton touché revient comme texte du message suivant : c'est ce que lit
 `detecterEntree` pour redémarrer un parcours.
@@ -139,6 +140,23 @@ Dans le fil : `ouvrir_prise_de_rdv` fait demander le nom et le jour, `confirmer_
 enregistre. Le serveur envoie alors une confirmation composée par le code, écrit le
 récapitulatif (format mail) dans le champ `recap_rdv` de la fiche du contact, puis
 renvoie le menu, en dernier.
+
+### Formulaire SAV
+
+Le WhatsApp Flow `flows/sav.json`, publié dans le WhatsApp Manager du numéro, s'ouvre de deux
+façons : le bouton « Service après-vente » du menu (sans le modèle), ou l'outil
+`ouvrir_formulaire_sav` quand le client parle d'un véhicule qu'il possède déjà. Sa réponse
+revient dans `form_response` de `conversation.needs_reply` (champ de messagingme-mba depuis
+le commit `25605b4c0`), avec `formulaire: "sav"` posé par l'action finale du Flow.
+`src/sav.mjs` la valide (Zod), remercie le client en nommant la concession la plus proche de
+son code postal, envoie son épingle et écrit le récapitulatif dans le champ `recap_sav` de
+la fiche. Rien ne passe par le modèle. Sans `MBA_FLOW_SAV_ID`, l'outil renvoie vers la
+concession.
+
+Une réponse de plus de 2 000 caractères arrive avec `form_response: null` (borne de
+messagingme-mba) : le bot répond alors « Merci, c'est bien reçu » sans rien enregistrer.
+
+L'événement entrant est lu par Zod (`schemaEvenement`, `src/server.mjs`) après la signature.
 
 ### Réglage de l'espace
 

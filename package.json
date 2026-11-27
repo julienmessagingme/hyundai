@@ -11,7 +11,10 @@
     "scrape:extract": "node scrape/extract.mjs"
   },
   "dependencies": {
-    "openai": "^4.77.0"
+    "openai": "^4.77.0",
+    "zod": "^3.25.76"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }

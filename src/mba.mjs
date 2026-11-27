@@ -107,18 +107,47 @@ function boutons(texte, titres) {
   };
 }
 
-// Les titres du menu sont ceux que `detecterEntree` reconnaît comme un clic d'entrée.
+// « Véhicule neuf » et « Véhicule LOA » sont reconnus par `detecterEntree` comme un clic d'entrée ;
+// « Service après-vente » ouvre le formulaire SAV sans passer par le modèle (`BOUTON_SAV`).
+export const BOUTON_SAV = "Service après-vente";
 export const MENU = boutons("Bonjour ! Je suis le conseiller virtuel Hyundai. Que recherchez-vous ?", [
   "Véhicule neuf",
   "Véhicule LOA",
-  "Occasion",
+  BOUTON_SAV,
 ]);
 
 export const envoyerMenu = (contactId) => envoyer(contactId, MENU);
 
-/** Épingle GPS de la concession, puis sa description avec les deux suites possibles. */
-async function envoyerConcession(contactId, c, description) {
-  const lieu = await envoyer(contactId, {
+// Le WhatsApp Flow SAV (flows/sav.json), publié dans le WhatsApp Manager du numéro. Ses réponses reviennent dans
+// `form_response` de conversation.needs_reply, avec `formulaire: "sav"` posé par son action finale.
+const FLOW_SAV_ID = env.MBA_FLOW_SAV_ID;
+export const formulaireSavDisponible = Boolean(FLOW_SAV_ID);
+export const envoyerFormulaireSav = (contactId) => envoyer(contactId, formulaireSav());
+
+function formulaireSav() {
+  return {
+    type: "interactive",
+    interactive: {
+      type: "flow",
+      body: { text: "Pour que la bonne concession vous recontacte, décrivez votre demande en une minute." },
+      action: {
+        name: "flow",
+        parameters: {
+          flow_message_version: "3",
+          flow_id: FLOW_SAV_ID,
+          flow_token: "sav",
+          flow_cta: "Décrire ma demande",
+          flow_action: "navigate",
+          flow_action_payload: { screen: "SAV" },
+        },
+      },
+    },
+  };
+}
+
+/** Épingle GPS d'une concession. */
+export const envoyerLieu = (contactId, c) =>
+  envoyer(contactId, {
     type: "location",
     location: {
       latitude: c.latitude,
@@ -127,6 +156,10 @@ async function envoyerConcession(contactId, c, description) {
       address: borne(`${c.adresse}, ${c.code_postal} ${c.commune}`, 1000),
     },
   });
+
+/** Épingle GPS de la concession, puis sa description avec les deux suites possibles. */
+async function envoyerConcession(contactId, c, description) {
+  const lieu = await envoyerLieu(contactId, c);
   if (!lieu.ok) return lieu;
   await sleep(GAP_MS);
   return envoyer(contactId, boutons(description, ["Programmer un essai", "Être rappelé"]));
@@ -160,6 +193,7 @@ export async function envoyerSortants(contactId, sortants) {
     else if (m.type === "photo") resultats.push(await envoyer(contactId, { type: "image", image: { link: m.url } }));
     else if (m.type === "concession") resultats.push(await envoyerConcession(contactId, m.concession, m.description));
     else if (m.type === "menu") resultats.push(await envoyerMenu(contactId));
+    else if (m.type === "formulaire_sav") resultats.push(await envoyerFormulaireSav(contactId));
     await sleep(GAP_MS);
   }
   return resultats;

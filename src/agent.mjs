@@ -112,6 +112,13 @@ CE QUE TU NE DEMANDES JAMAIS
   concession la plus proche. Une seule exception : quand il demande un rendez-vous
   d'essai, tu lui demandes a quel nom l'enregistrer, et rien d'autre.
 
+SERVICE APRES-VENTE
+- Si le client parle d'un vehicule qu'il possede deja (panne, voyant, garantie,
+  entretien, rappel, sinistre, reclamation), ce n'est pas une vente : appelle
+  ouvrir_formulaire_sav, a n'importe quelle etape du parcours. Le formulaire recueille
+  tout ce dont la concession a besoin, ne pose donc aucune question toi-meme et ne
+  tente aucun diagnostic.
+
 HONNETETE
 - Tu recommandes le MEILLEUR vehicule pour le besoin exprime, pas le plus cher.
 - Tu ne promets rien que le catalogue ne dise pas. Si tu ne sais pas, tu le dis.
@@ -304,6 +311,15 @@ const OUTILS = [
         },
         required: ["nom", "date"],
       },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "ouvrir_formulaire_sav",
+      description:
+        "Envoie au client le formulaire du service apres-vente. A appeler DES QUE sa demande releve du SAV d'un vehicule qu'il possede deja : panne, voyant allume, bruit, garantie, entretien ou revision, carrosserie, sinistre, campagne de rappel, reclamation. Ne tente aucun diagnostic. Annonce simplement en une phrase que tu lui envoies un court formulaire pour que la concession le recontacte.",
+      parameters: { type: "object", properties: {} },
     },
   },
   {
@@ -712,6 +728,25 @@ export async function traiterMessage(userNs, message) {
           texteFige = true;
           arreter = true;
           resultat = { enregistre: true };
+          break;
+        }
+
+        case "ouvrir_formulaire_sav": {
+          if (!env.MBA_FLOW_SAV_ID) {
+            resultat = {
+              indisponible: true,
+              consigne:
+                "Le formulaire SAV n'est pas disponible. Dis-lui que le service apres-vente de sa concession est le bon interlocuteur, et propose de trouver la plus proche avec son code postal.",
+            };
+            break;
+          }
+          if (s.formulaire_sav_envoye_tour === s.tours) {
+            resultat = { deja_envoye: true };
+            break;
+          }
+          sortants.push({ type: "formulaire_sav" });
+          s.formulaire_sav_envoye_tour = s.tours;
+          resultat = { envoye: true };
           break;
         }
 

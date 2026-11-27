@@ -4,9 +4,14 @@
 // On acquitte en 200 tout de suite (au-delà de 10 s, il réessaie), puis on traite en tâche de fond :
 // tour du modèle, puis envoi de chaque message par l'API publique (texte, cartes, GPS, boutons).
 import http from "node:http";
+import { z } from "zod";
 import { env, exigerVariables } from "./env.mjs";
 import { traiterMessage, genererRecapitulatif, messageConfirmation, detecterEntree } from "./agent.mjs";
-import { signatureValide, envoyerSortants, envoyerTexte, envoyerMenu, ecrireFiche, mbaActif } from "./mba.mjs";
+import {
+  signatureValide, envoyerSortants, envoyerTexte, envoyerMenu, ecrireFiche, mbaActif,
+  BOUTON_SAV, envoyerFormulaireSav, formulaireSavDisponible,
+} from "./mba.mjs";
+import { traiterReponseSav } from "./sav.mjs";
 import { purger, nombreSessions, sessionExistante, session } from "./parcours.mjs";
 
 exigerVariables(["MBA_WEBHOOK_SECRET", "AI_GATEWAY_API_KEY"]);
@@ -18,6 +23,24 @@ const SECRET = env.MBA_WEBHOOK_SECRET;
 const CHAMP_RECAP = env.MBA_CHAMP_RECAP || "recap_rdv";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// L'événement `conversation.needs_reply`, lu par Zod après la signature : seuls les champs dont le bot
+// se sert, le reste est ignoré.
+const schemaEvenement = z.object({
+  id: z.string().min(1),
+  type: z.string(),
+  data: z
+    .object({
+      contact: z.object({ id: z.string().min(1) }).nullable().optional(),
+      text: z.string().nullable().optional(),
+      transcription: z.string().nullable().optional(),
+      form_response: z.record(z.unknown()).nullable().optional(),
+    })
+    .optional(),
+});
+
+const normaliser = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const NORME_SAV = normaliser(BOUTON_SAV);
 
 function repondre(res, code, objet) {
   const corps = JSON.stringify(objet);
@@ -136,22 +159,40 @@ const serveur = http.createServer(async (req, res) => {
   if (!signatureValide(SECRET, req.headers, brut)) {
     return repondre(res, 401, { error: "signature invalide" });
   }
-  let evenement;
+  let lu;
   try {
-    evenement = JSON.parse(brut);
+    lu = schemaEvenement.safeParse(JSON.parse(brut));
   } catch {
     return repondre(res, 400, { error: "JSON invalide" });
   }
+  if (!lu.success) return repondre(res, 400, { error: "evenement illisible" });
+  const evenement = lu.data;
 
   repondre(res, 200, { ok: true });
 
-  if (evenement?.type !== "conversation.needs_reply") return;
-  if (!premiereFois(String(evenement.id || req.headers["webhook-id"]))) return;
+  if (evenement.type !== "conversation.needs_reply") return;
+  if (!premiereFois(evenement.id)) return;
 
   const d = evenement.data || {};
-  const contactId = typeof d.contact?.id === "string" ? d.contact.id : null;
+  const contactId = d.contact?.id || null;
   const message = String(d.text || d.transcription || "").trim();
   if (!contactId) return console.warn(`[webhook] ${evenement.id} : sans contact, ignore`);
+
+  // Un formulaire renvoyé : traité par le code, sans le modèle.
+  if (d.form_response) {
+    return enFile(contactId, async () => {
+      if (!(await traiterReponseSav(contactId, d.form_response))) {
+        await envoyerTexte(contactId, "Merci, c'est bien reçu.");
+      }
+    });
+  }
+  // Le bouton « Service après-vente » du menu : le formulaire part directement.
+  if (formulaireSavDisponible && normaliser(message) === NORME_SAV) {
+    return enFile(contactId, async () => {
+      const r = await envoyerFormulaireSav(contactId);
+      console.log(`[sav] ${contactId} bouton du menu -> formulaire ${r.ok ? "ok" : "ECHEC : " + r.erreur}`);
+    });
+  }
   if (!message) {
     // Une image, un sticker : le bot ne lit que le texte (et les vocaux, transcrits).
     return enFile(contactId, () =>

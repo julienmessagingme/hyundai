@@ -5,7 +5,7 @@
 ## Le parcours du client
 
 Au premier message, le bot présente un menu à trois boutons : véhicule neuf, LOA ou
-occasion. Le client touche celui qui correspond à ce qu'il cherche, et le bot mène
+service après-vente. Le client touche celui qui correspond à ce qu'il cherche, et le bot mène
 l'entretien à partir de là.
 
 1. **Cadrage.** Le bot annonce qu'il est là pour comprendre le besoin avant de
@@ -35,6 +35,15 @@ l'entretien à partir de là.
 
 Le parcours ne redémarre que sur un vrai clic de bouton. Une question qui contient le
 mot « LOA » au milieu d'une phrase ne remet pas la conversation à zéro.
+
+## Le service après-vente
+
+Un client qui parle d'un véhicule qu'il a déjà (panne, voyant, garantie, entretien,
+rappel, sinistre), ou qui touche « Service après-vente » dans le menu, reçoit un court
+formulaire WhatsApp : objet de la demande, nom, modèle, immatriculation, kilométrage,
+description, code postal et moment de rappel. À l'envoi, le bot le remercie en nommant la
+concession la plus proche, lui envoie son adresse, et la demande s'écrit sur sa fiche pour
+le service après-vente. Le bot ne tente aucun diagnostic.
 
 ## Ce que le bot sait faire pendant l'échange
 
@@ -73,8 +82,8 @@ la concession.
 
 ## Limites connues
 
-- **Véhicules d'occasion.** Le catalogue hyundai.fr est du neuf. Le parcours occasion
-  n'est pas déclenché en démonstration.
+- **Véhicules d'occasion.** Le catalogue hyundai.fr est du neuf : le menu ne propose pas
+  d'entrée occasion.
 - **Prise de rendez-vous réelle.** La demande d'essai est enregistrée et résumée, mais
   rien ne réserve un créneau dans l'agenda d'une concession.
 - **Finitions.** Tous les modèles n'en publient pas sur leur page. Pour les autres, le
