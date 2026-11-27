@@ -130,7 +130,7 @@ export function consigneEtape(s) {
   switch (s.etape) {
     case ETAPES.ACCORD:
       return `ETAPE : premier contact.
-Explique en deux phrases que tu es la pour comprendre son besoin avant de lui presenter les vehicules qui lui correspondent vraiment, et demande-lui si c'est d'accord pour repondre a quelques questions. Ne pose AUCUNE question technique maintenant, et ne propose AUCUN vehicule.`;
+Le client vient de recevoir le message d'accueil, qui te presente deja : ne dis pas bonjour, ne te presente pas, ne repete pas que tu es le conseiller virtuel Hyundai. Explique en une ou deux phrases que tu vas d'abord comprendre son besoin pour lui presenter les vehicules qui lui correspondent vraiment, et demande-lui si c'est d'accord pour repondre a quelques questions. Ne pose AUCUNE question technique maintenant, et ne propose AUCUN vehicule.`;
     case ETAPES.DECOUVERTE:
       return `ETAPE : decouverte. Deja connu -> foyer: ${s.foyer || "inconnu"} | usage: ${s.usage || "inconnu"} | motivation: ${s.sensibilite_carbone || "inconnue"}.
 Pose UNE seule question a la fois, jamais deux. Dans l'ordre : d'abord la composition du foyer et la maniere dont la voiture servira au quotidien, ensuite seulement sa MOTIVATION.
