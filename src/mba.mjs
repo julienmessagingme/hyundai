@@ -115,7 +115,7 @@ export const BOUTON_SAV = "Service après-vente";
 const IMAGE_ACCUEIL =
   env.MBA_IMAGE_ACCUEIL || "https://raw.githubusercontent.com/julienmessagingme/hyundai/main/public/accueil.jpg";
 export const MENU = boutons(
-  "Bonjour ! Je suis le conseiller virtuel Hyundai. Appuyez sur un des boutons ci-dessous, ou posez-nous directement votre question !",
+  "Bonjour ! Je suis le conseiller virtuel Hyundai.\n\nAppuyez sur un des boutons ci-dessous, ou posez-nous directement votre question !",
   ["Véhicule neuf", "Véhicule LOA", BOUTON_SAV],
   IMAGE_ACCUEIL
 );
