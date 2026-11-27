@@ -262,6 +262,11 @@ const OUTILS = [
             enum: ["prochainement", "plus_de_6_mois", "non_precise"],
             description: "prochainement = projet a court terme ; plus_de_6_mois = simple decouverte",
           },
+          vehicule: {
+            type: "string",
+            description:
+              "slug du vehicule qui l'interesse le plus d'apres l'echange (celui dont il a parle ou demande des photos en dernier). Il sera pre-selectionne dans le formulaire d'essai.",
+          },
         },
         required: ["interesse_essai", "horizon_projet"],
       },
@@ -431,7 +436,13 @@ function decaler(iso, jours) {
 export function donneesFormulaireRdv(s, aujourdhui = new Date()) {
   const c = s.concession;
   const vehicules = vehiculesConseillables.map((v) => ({ id: v.slug, title: v.nom.slice(0, 30) }));
-  const choisi = vehiculeParSlug(s.vehicule_essai) || vehiculeParSlug(s.vehicules_proposes[0]);
+  // Le vehicule qui l'interesse : celui qu'il a nomme, sinon le dernier sur lequel il s'est
+  // renseigne (photos, caracteristiques), sinon le premier propose. Vu en reel le 2026-11-27 :
+  // un client venu pour l'IONIQ 6 N voyait l'i20 pre-selectionnee, faute de proposition.
+  const choisi =
+    vehiculeParSlug(s.vehicule_essai) ||
+    vehiculeParSlug(s.dernier_vehicule) ||
+    vehiculeParSlug(s.vehicules_proposes[0]);
   const jour = aujourdhui.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
   const dateMin = decaler(jour, 1);
   const dateMax = decaler(jour, 30);
@@ -503,7 +514,7 @@ export async function genererRecapitulatif(userNs, nom, rdv = {}) {
   if (rdv.date) s.rdv_date = rdv.date;
   if (rdv.creneau) s.rdv_creneau = rdv.creneau;
 
-  const v = vehiculeParSlug(s.vehicule_essai) || vehiculeParSlug(s.vehicules_proposes[0]);
+  const v = vehiculeParSlug(s.vehicule_essai) || vehiculeParSlug(s.dernier_vehicule) || vehiculeParSlug(s.vehicules_proposes[0]);
   const c = s.concession;
 
   // Resume narratif : seule partie confiee au modele.
@@ -793,18 +804,21 @@ export async function traiterMessage(userNs, message) {
             sortants.push({ type: "photo", url });
             s.photos_envoyees.add(url);
           }
+          s.dernier_vehicule = v.slug;
           resultat = { envoyees: urls.length, vehicule: v.nom, vue: args.vue };
           break;
         }
 
         case "consulter_vehicule": {
           resultat = faqVehicule(args.slug) || { erreur: `vehicule inconnu : ${args.slug}` };
+          if (vehiculeParSlug(args.slug)) s.dernier_vehicule = args.slug;
           break;
         }
 
         case "enregistrer_qualification": {
           s.interesse_essai = args.interesse_essai;
           s.horizon_projet = args.horizon_projet;
+          if (vehiculeParSlug(args.vehicule)) s.vehicule_essai = args.vehicule;
           if (!args.interesse_essai) {
             s.etape = ETAPES.PROPOSITION;
             resultat = { enregistre: true, suite: "Il ne souhaite pas d'essai pour l'instant : continue a repondre a ses questions." };
