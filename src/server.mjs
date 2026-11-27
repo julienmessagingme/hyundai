@@ -192,7 +192,11 @@ const serveur = http.createServer(async (req, res) => {
   if (normaliser(message) === normaliser(BOUTON_REPRENDRE)) {
     return enFile(contactId, async () => {
       if (!sessionExistante(contactId)) session(contactId);
-      const r = await envoyerTexte(contactId, "Avec plaisir ! Que souhaitez-vous savoir ?");
+      // Sans le menu, le client doit savoir ce qu'il peut demander.
+      const r = await envoyerTexte(
+        contactId,
+        "Avec plaisir ! Je peux vous présenter nos modèles et nos offres, vous envoyer des photos, ou répondre à vos questions sur un véhicule. Que souhaitez-vous découvrir ?"
+      );
       console.log(`[reprise] ${contactId} -> ${r.ok ? "ok" : "ECHEC : " + r.erreur}`);
     });
   }
