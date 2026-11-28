@@ -5,3 +5,6 @@ data/raw/
 data/leads.jsonl
 *.log
 .DS_Store
+
+# Livrables commerciaux pour le client : jamais dans ce depot public
+docs/infographie/
